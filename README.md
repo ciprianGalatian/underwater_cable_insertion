@@ -58,7 +58,6 @@ run.py               run the baseline and look at it (viewer, or a video without
 check.py             check that a scene is usable (physics, reachability, camera, cable against beam theory)
 editor.py            scene editor; rebuilds model/scene.xml from config/scene.yaml
 layouts.py           make the scene layouts; check_test_layouts.py re-applies the acceptance rule to the test pool
-record_report_video.py  video: the modelled disturbances, then the baseline against the policy
 ```
 
 ## Installation
