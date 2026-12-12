@@ -1,0 +1,73 @@
+profile,set,controller,metric,n,baseline,residual,p,p_holm
+narrow,none,Narrow1,success,48,0.9166666666666666,0.7708333333333334,0.3125,1.0
+narrow,none,Narrow1,reached ALIGN,48,1.0,0.9166666666666666,0.5,1.0
+narrow,none,Narrow1,ALIGN converged (not timed out),44,1.0,0.7272727272727273,0.125,1.0
+narrow,none,Narrow1,plug entered the receptacle,48,1.0,0.8958333333333334,0.5,1.0
+narrow,none,Narrow1,seated | reached ALIGN,44,0.9545454545454546,0.8409090909090909,0.625,1.0
+narrow,none,Narrow1,arm stable,48,1.0,0.375,0.0009765625,0.01171875
+narrow,none,Narrow1,vehicle stable,48,1.0,1.0,1.0,1.0
+narrow,none,Narrow1,offset at insert start [mm],44,0.883,1.512,0.4990234375,1.0
+narrow,none,Narrow1,tilt at insert start [deg],44,0.14100000000000001,0.29000000000000004,0.99560546875,1.0
+narrow,none,Narrow1,ALIGN duration [s],44,0.92,1.1495000000000002,0.009765625,0.107421875
+narrow,none,Narrow1,peak socket force [N],48,11.440754763992516,32.94580780526825,0.0205078125,0.205078125
+narrow,none,Narrow1,mean tracking error [mm],48,1.7315225381694126,2.206888174696201,0.822265625,1.0
+narrow,none,Narrow2,success,48,0.9166666666666666,0.7083333333333334,0.0625,0.375
+narrow,none,Narrow2,reached ALIGN,48,1.0,0.8958333333333334,0.5,1.0
+narrow,none,Narrow2,ALIGN converged (not timed out),43,1.0,0.20930232558139536,0.00390625,0.0390625
+narrow,none,Narrow2,plug entered the receptacle,48,1.0,0.8541666666666666,0.125,0.5
+narrow,none,Narrow2,seated | reached ALIGN,43,1.0,0.7906976744186046,0.0625,0.375
+narrow,none,Narrow2,arm stable,48,1.0,0.5625,0.015625,0.125
+narrow,none,Narrow2,vehicle stable,48,1.0,1.0,1.0,1.0
+narrow,none,Narrow2,offset at insert start [mm],43,0.883,2.621,0.005859375,0.052734375
+narrow,none,Narrow2,tilt at insert start [deg],43,0.126,0.43,0.001953125,0.0234375
+narrow,none,Narrow2,ALIGN duration [s],43,0.92,3.005,0.0029296875,0.0322265625
+narrow,none,Narrow2,peak socket force [N],48,11.440754763992516,42.36974429099099,0.02685546875,0.18798828125
+narrow,none,Narrow2,mean tracking error [mm],48,1.7315225381694126,2.0497282235406633,0.99853515625,1.0
+narrow,none,linear,success,48,0.9166666666666666,1.0,1.0,1.0
+narrow,none,linear,reached ALIGN,48,1.0,1.0,1.0,1.0
+narrow,none,linear,ALIGN converged (not timed out),48,1.0,1.0,1.0,1.0
+narrow,none,linear,plug entered the receptacle,48,1.0,1.0,1.0,1.0
+narrow,none,linear,seated | reached ALIGN,48,0.9166666666666666,1.0,1.0,1.0
+narrow,none,linear,arm stable,48,1.0,1.0,1.0,1.0
+narrow,none,linear,vehicle stable,48,1.0,1.0,1.0,1.0
+narrow,none,linear,offset at insert start [mm],48,1.0194999999999999,0.4345,0.00048828125,0.005859375
+narrow,none,linear,tilt at insert start [deg],48,0.14100000000000001,0.138,0.6484375,1.0
+narrow,none,linear,ALIGN duration [s],48,0.92,0.92,1.0,1.0
+narrow,none,linear,peak socket force [N],48,11.440754763992516,0.0,0.00390625,0.04296875
+narrow,none,linear,mean tracking error [mm],48,1.7315225381694126,1.716113153088517,0.1298828125,1.0
+narrow,steady_current,Narrow1,success,96,0.5208333333333334,0.8541666666666666,0.0078125,0.0859375
+narrow,steady_current,Narrow1,reached ALIGN,96,0.9583333333333334,0.9791666666666666,0.5,1.0
+narrow,steady_current,Narrow1,ALIGN converged (not timed out),92,0.1956521739130435,0.5978260869565217,0.01171875,0.10546875
+narrow,steady_current,Narrow1,plug entered the receptacle,96,0.6979166666666666,0.9583333333333334,0.001953125,0.0234375
+narrow,steady_current,Narrow1,seated | reached ALIGN,92,0.5434782608695652,0.8804347826086957,0.0078125,0.0859375
+narrow,steady_current,Narrow1,arm stable,96,0.5520833333333334,0.375,0.1513671875,0.908203125
+narrow,steady_current,Narrow1,vehicle stable,96,1.0,1.0,1.0,1.0
+narrow,steady_current,Narrow1,offset at insert start [mm],92,3.246,1.7919999999999998,0.26708984375,1.0
+narrow,steady_current,Narrow1,tilt at insert start [deg],92,0.3865,0.392,0.2333984375,1.0
+narrow,steady_current,Narrow1,ALIGN duration [s],92,3.02,1.185,0.044921875,0.314453125
+narrow,steady_current,Narrow1,peak socket force [N],96,63.419014836309245,43.748464399516436,0.2021484375,1.0
+narrow,steady_current,Narrow1,mean tracking error [mm],96,5.8167023707823144,4.768908428505863,0.02685546875,0.21484375
+narrow,steady_current,Narrow2,success,96,0.5208333333333334,0.84375,0.00244140625,0.02685546875
+narrow,steady_current,Narrow2,reached ALIGN,96,0.9583333333333334,0.9375,0.5,1.0
+narrow,steady_current,Narrow2,ALIGN converged (not timed out),90,0.2,0.1111111111111111,0.25,1.0
+narrow,steady_current,Narrow2,plug entered the receptacle,96,0.6979166666666666,0.9270833333333334,0.0048828125,0.0390625
+narrow,steady_current,Narrow2,seated | reached ALIGN,90,0.5444444444444444,0.9,0.00244140625,0.02685546875
+narrow,steady_current,Narrow2,arm stable,96,0.5520833333333334,0.3541666666666667,0.046875,0.28125
+narrow,steady_current,Narrow2,vehicle stable,96,1.0,1.0,1.0,1.0
+narrow,steady_current,Narrow2,offset at insert start [mm],90,3.141,4.04,0.03125,0.21875
+narrow,steady_current,Narrow2,tilt at insert start [deg],90,0.382,0.577,0.00244140625,0.02685546875
+narrow,steady_current,Narrow2,ALIGN duration [s],90,3.02,3.0075000000000003,1.0,1.0
+narrow,steady_current,Narrow2,peak socket force [N],96,63.419014836309245,50.851518230636586,0.8623046875,1.0
+narrow,steady_current,Narrow2,mean tracking error [mm],96,5.8167023707823144,4.520402057931377,0.0009765625,0.01171875
+narrow,steady_current,linear,success,96,0.5208333333333334,0.7083333333333334,0.00390625,0.03125
+narrow,steady_current,linear,reached ALIGN,96,0.9583333333333334,0.9583333333333334,1.0,1.0
+narrow,steady_current,linear,ALIGN converged (not timed out),92,0.1956521739130435,0.45652173913043476,0.001953125,0.01953125
+narrow,steady_current,linear,plug entered the receptacle,96,0.6979166666666666,0.90625,0.001953125,0.01953125
+narrow,steady_current,linear,seated | reached ALIGN,92,0.5434782608695652,0.7391304347826086,0.00390625,0.03125
+narrow,steady_current,linear,arm stable,96,0.5520833333333334,0.7916666666666666,0.015625,0.078125
+narrow,steady_current,linear,vehicle stable,96,1.0,1.0,1.0,1.0
+narrow,steady_current,linear,offset at insert start [mm],92,3.246,1.586,0.00048828125,0.005859375
+narrow,steady_current,linear,tilt at insert start [deg],92,0.3865,0.397,0.94140625,1.0
+narrow,steady_current,linear,ALIGN duration [s],92,3.02,3.02,0.25,1.0
+narrow,steady_current,linear,peak socket force [N],96,63.419014836309245,47.12100475986324,0.0068359375,0.041015625
+narrow,steady_current,linear,mean tracking error [mm],96,5.8167023707823144,4.935103051175195,0.0009765625,0.0107421875

@@ -1,0 +1,55 @@
+profile,set,group,ablation,success_pct,ci_lo,ci_hi,seeds_pct,diff_vs_full_pp,p_vs_full,holm_vs_full,diff_vs_baseline_pp,p_vs_baseline,sideways_at_insert_mm_median,main_failures,baseline_pct,baseline_sideways_mm_median
+narrow,steady_current,outputs,nopos,76.1,67.9,83.8,78/74,-6.5,0.13672,0.41016,22.2,0.00098,2.4,"done_but_not_seated 52, connector_dropped 13",,
+narrow,steady_current,outputs,noaxial,66.2,53.1,78.4,68/65,-16.5,0.00195,0.01172,12.2,0.04688,2.6,"done_but_not_seated 68, socket_force_limit 35",,
+narrow,steady_current,outputs,nolat,84.9,77.0,90.6,92/78,2.3,0.7832,1.0,31.0,0.00098,2.45,"connector_dropped 29, socket_force_limit 11",,
+narrow,steady_current,outputs,onlylat,66.8,56.2,77.0,57/76,-15.9,0.00293,0.01465,12.8,0.00391,2.73,"done_but_not_seated 96, connector_dropped 14",,
+narrow,steady_current,outputs,noyaw,86.9,76.4,95.2,86/88,4.3,0.06152,0.24609,33.0,0.00098,2.64,"socket_force_limit 22, connector_dropped 18",,
+narrow,steady_current,outputs,notime,81.2,70.5,90.3,89/74,-1.4,0.625,1.0,27.3,0.00098,2.82,"socket_force_limit 41, connector_dropped 19",,
+narrow,steady_current,outputs,nostiff,88.9,78.7,97.4,83/95,6.2,0.00098,0.00684,34.9,0.00098,2.92,"socket_force_limit 22, connector_dropped 12",,
+narrow,steady_current,phases,only_pre,54.0,40.3,66.8,53/55,-28.7,0.00293,0.0293,0.0,1.0,3.14,"done_but_not_seated 105, connector_dropped 24",,
+narrow,steady_current,phases,only_ins,81.5,73.6,89.2,88/75,-1.1,0.77539,1.0,27.6,0.00098,2.85,"socket_force_limit 43, connector_dropped 14",,
+narrow,steady_current,phases,skip_pregrasp,79.8,71.3,88.1,88/72,-2.8,0.30273,1.0,25.9,0.00098,2.69,"socket_force_limit 43, connector_dropped 21",,
+narrow,steady_current,phases,skip_descend,82.1,71.9,91.8,88/77,-0.6,0.79688,1.0,28.1,0.00098,2.76,"socket_force_limit 43, connector_dropped 18",,
+narrow,steady_current,phases,skip_close,81.5,69.6,91.5,90/73,-1.1,0.71094,1.0,27.6,0.00098,2.81,"socket_force_limit 38, connector_dropped 22",,
+narrow,steady_current,phases,skip_lift,80.4,69.9,89.8,85/76,-2.3,0.30469,1.0,26.4,0.00098,2.91,"socket_force_limit 37, connector_dropped 23",,
+narrow,steady_current,phases,skip_transfer,83.8,75.0,91.2,89/78,1.1,0.62695,1.0,29.8,0.00098,2.75,"socket_force_limit 32, connector_dropped 20",,
+narrow,steady_current,phases,skip_align,84.7,78.7,89.8,93/77,2.0,0.69727,1.0,30.7,0.00098,3.18,"socket_force_limit 34, connector_dropped 16",,
+narrow,steady_current,phases,skip_insert,52.8,38.4,66.8,55/51,-29.8,0.00488,0.04395,-1.1,0.82812,2.83,"socket_force_limit 48, done_but_not_seated 33",,
+narrow,steady_current,phases,skip_hold,59.9,50.0,70.5,60/60,-22.7,0.00781,0.0625,6.0,0.52734,2.79,"done_but_not_seated 111, socket_force_limit 19",,
+narrow,steady_current,size,scale050,92.0,84.7,97.2,92/92,9.4,0.01953,0.01953,38.1,0.00098,2.35,"connector_dropped 16, socket_force_limit 5",,
+narrow,steady_current,size,scale075,94.9,87.2,99.4,95/94,12.2,0.00098,0.00391,40.9,0.00098,2.46,"connector_dropped 14, socket_force_limit 3",,
+narrow,steady_current,size,scale125,59.1,44.6,71.9,75/43,-23.6,0.00098,0.00391,5.1,0.53027,3.16,"socket_force_limit 82, tracking_error 30",,
+narrow,steady_current,size,scale150,38.1,27.0,49.1,47/29,-44.6,0.00098,0.00391,-15.9,0.05664,4.07,"socket_force_limit 129, tracking_error 43",,
+narrow,steady_current,noise,noise_train,78.4,69.0,86.1,89/68,-4.3,0.21289,0.21289,24.4,0.00195,2.89,"socket_force_limit 36, connector_dropped 31",,
+narrow,steady_current,noise,noise005,77.6,69.0,85.5,85/70,-5.1,0.03125,0.0625,23.6,0.00098,2.68,"socket_force_limit 48, connector_dropped 26",,
+narrow,steady_current,noise,noise020,43.5,34.4,51.1,46/41,-39.2,0.00098,0.00293,-10.5,0.18262,4.19,"socket_force_limit 109, connector_dropped 70",,
+narrow,steady_current,inputs,blind_inrec,79.5,68.5,88.9,74/85,-3.1,0.50391,1.0,25.6,0.00098,4.67,"socket_force_limit 47, connector_dropped 15",,
+narrow,steady_current,inputs,blind_wrench,84.9,74.7,92.9,91/78,2.3,0.5,1.0,31.0,0.00098,3.76,"socket_force_limit 22, connector_dropped 20",,
+narrow,steady_current,inputs,blind_hist,81.5,70.5,91.8,89/74,-1.1,0.82227,1.0,27.6,0.00098,3.71,"connector_dropped 30, done_but_not_seated 17",,
+narrow,steady_current,inputs,blind_track,81.8,72.4,89.8,84/80,-0.9,0.82227,1.0,27.8,0.00098,3.0,"socket_force_limit 41, connector_dropped 16",,
+narrow,steady_current,inputs,blind_rel,81.0,71.0,89.8,88/74,-1.7,0.64062,1.0,27.0,0.00195,3.61,"socket_force_limit 31, tracking_error 17",,
+narrow,steady_current,inputs,blind_arm,67.0,56.5,77.3,78/56,-15.6,0.03125,0.21875,13.1,0.07031,2.92,"socket_force_limit 52, tracking_error 41",,
+narrow,steady_current,inputs,blind_prev,76.4,65.3,86.6,79/74,-6.2,0.19141,1.0,22.4,0.00586,2.71,"socket_force_limit 38, connector_dropped 22",,
+narrow,none,phases,only_pre,100.0,100.0,100.0,100/100,18.2,0.03125,0.0625,0.0,1.0,0.86,,,
+narrow,none,phases,only_ins,83.0,69.9,94.3,91/75,1.1,0.90625,0.90625,-17.0,0.0625,2.07,"socket_force_limit 18, connector_dropped 8",,
+narrow,none,size,scale050,93.2,80.7,100.0,94/92,11.4,0.0625,0.1875,-6.8,0.5,1.4,connector_dropped 12,,
+narrow,none,size,scale075,93.2,80.7,100.0,94/92,11.4,0.0625,0.1875,-6.8,0.5,1.75,"connector_dropped 11, connector_twisted_in_grasp 1",,
+narrow,none,size,scale125,71.0,56.8,83.5,75/67,-10.8,0.14453,0.1875,-29.0,0.00195,3.2,"socket_force_limit 34, connector_dropped 13",,
+narrow,none,size,scale150,37.5,22.7,52.3,35/40,-44.3,0.00098,0.00391,-62.5,0.00098,3.45,"socket_force_limit 74, connector_dropped 23",,
+narrow,none,noise,noise_train,83.5,72.7,93.2,88/80,1.7,0.8125,0.8125,-16.5,0.01562,2.24,"socket_force_limit 16, connector_dropped 9",,
+narrow,none,noise,noise005,85.2,72.2,97.2,90/81,3.4,0.1875,0.375,-14.8,0.03125,2.18,"socket_force_limit 13, connector_dropped 10",,
+narrow,none,noise,noise020,58.0,42.6,71.6,60/56,-23.9,0.01172,0.03516,-42.0,0.00195,2.72,"connector_dropped 35, socket_force_limit 33",,
+narrow,none,generalisation,full,81.8,,,84/80,,,,-18.2,0.03125,2.44,,100.0,0.88
+narrow_v10,steady_current,generalisation,full,89.8,,,90/90,,,,-3.4,0.625,2.44,,93.2,1.04
+narrow_v20,steady_current,generalisation,full,88.6,,,91/86,,,,1.1,0.90625,2.27,,87.5,1.39
+narrow_v30,steady_current,generalisation,full,90.3,,,92/89,,,,11.9,0.05469,2.53,,78.4,2.06
+narrow_v40,steady_current,generalisation,full,86.9,,,90/84,,,,38.1,0.00586,2.91,,48.9,3.3
+narrow_v50,steady_current,generalisation,full,83.0,,,85/81,,,,47.7,0.00098,3.64,,35.2,4.92
+narrow_v58,steady_current,generalisation,full,77.3,,,80/75,,,,52.3,0.00098,4.47,,25.0,6.94
+narrow,steady_current,generalisation,full,82.7,,,89/77,,,,28.7,0.00098,2.79,,54.0,3.1
+narrow_turb,steady_current,generalisation,full,76.7,,,77/76,,,,5.1,0.40625,2.83,,71.6,2.55
+narrow,"steady_current,orbital_waves",generalisation,full,85.2,,,86/84,,,,34.1,0.00293,2.86,,51.1,3.03
+narrow_place,steady_current,generalisation,full,85.8,,,88/84,,,,48.3,0.00195,3.31,,37.5,3.27
+narrow_ood,steady_current,generalisation,full,73.9,,,78/69,,,,46.6,0.00098,3.65,,27.3,4.29
+narrow_ood_hard,steady_current,generalisation,full,69.3,,,70/68,,,,46.6,0.00098,3.1,,22.7,4.83
+narrow,all,generalisation,full,25.0,,,26/24,,,,-2.3,0.72656,12.14,,27.3,10.02
