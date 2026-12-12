@@ -135,21 +135,6 @@ python metrics.py Narrow1 Narrow2 --conditions narrow/steady_current,narrow/none
 python ablation_report.py > logs/ablation_report.txt              # seed 1, the seed selected on validation
 python ablation_report.py --seeds Narrow1,Narrow2 > logs/ablation_report_both.txt
 ```
-
-**4. Figures and video.** `cd report_figures && python make_figures.py` (see `report_figures/README.md`), and
-`python record_report_video.py` (options with `--help`).
-
-The first runs, trained on all disturbances at once (appendix B), used `config/task_rb_final.yaml`:
-
-```bash
-CABLE_TASK=config/task_rb_final.yaml python train.py --seed 1 --timesteps 1500000 --envs 12 --val-workers 4 \
-    --val-episodes 128 --val-calm-episodes 64 --device cuda:0 --profile mix:nominal,train \
-    --disturbances mix:0.25:0.25 --out models/Final1
-```
-
-The test layout `test_012` is listed in `config/layouts/test/excluded.json` and left out of every result, because the
-baseline no longer solved it in calm water with the final code (`check_test_layouts.py`).
-
 ## Third-party components
 
 - The Sawyer arm model and its meshes in `model/` come from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie)
