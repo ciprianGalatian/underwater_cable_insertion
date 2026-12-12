@@ -1,0 +1,6 @@
+Residual reinforcement learning for subsea connector insertion in steady currents
+Copyright 2026 Ciprian Dumitrache
+
+This product includes the Rethink Robotics Sawyer model and meshes from MuJoCo Menagerie
+(https://github.com/google-deepmind/mujoco_menagerie, folder rethink_robotics_sawyer),
+licensed under the Apache License, Version 2.0. See model/README.md.

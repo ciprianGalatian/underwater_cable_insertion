@@ -1,0 +1,9 @@
+mujoco>=3.3,<4
+numpy>=1.24
+pyyaml>=6.0
+gymnasium>=1.0
+stable-baselines3>=2.3
+torch
+opencv-python>=4.8
+matplotlib>=3.7
+tensorboard>=2.14

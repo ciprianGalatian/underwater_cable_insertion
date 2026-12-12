@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# MuJoCo and run artefacts
+MUJOCO_LOG.TXT
+READY_*
+*.tgz
+*.tar.gz
+
+# training runs: keep only best.zip and validation.csv
+models/*/checkpoints/
+models/*/tb/
+models/*/replay_buffer.pkl
+models/*/final.zip
+models/*/current_actor.npz
+
+# evaluation: keep the episodes.csv files
+outputs/evaluation/.jobs/
+outputs/evaluation/*/actor.npz
+outputs/evaluation_*/
+outputs/videos/
+outputs/robustness/
+outputs/*.png
+model_eval/
+
+# logs: keep only the two reports used by the figures
+logs/*
+!logs/ablation_report.txt
+!logs/ablation_report_both.txt
+
+# figures made by report_figures/make_figures.py
+report_figures/out/
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

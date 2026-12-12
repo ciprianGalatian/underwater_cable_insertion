@@ -1,0 +1,8 @@
+# keep Unix line endings for files used on Linux, also when committed from Windows
+* text=auto
+*.py   text eol=lf
+*.yaml text eol=lf
+*.xml  text eol=lf
+*.obj  binary
+*.zip  binary
+*.png  binary
