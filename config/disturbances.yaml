@@ -1,0 +1,247 @@
+# Copyright 2026 Ciprian Dumitrache
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Underwater disturbances (sim/disturbances.py). Switch them on here or with --disturbances.
+
+enabled:
+  # 1. UUV / station-keeping level
+  steady_current: false        # steady + tidal current, slow turbulence
+  internal_waves: false        # density layer oscillating through the workspace
+  orbital_waves: false         # surface-wave orbital motion at the working depth (surge/heave)
+  thruster_wake: false         # station-keeping thruster wash reaching arm / object / cables
+  control_jitter: false        # navigation noise, slow control update, thruster dead-band / lag
+  mass_shift: false            # internal CG shift + ballast (net buoyancy) change of the vehicle
+  # 2. Manipulator level
+  link_hydrodynamics: false    # drag + lift + Morison inertia on the arm links
+  vortex_shedding: false       # vortex-induced vibration of the links
+  base_coupling: false         # arm on a FLOATING vehicle with thruster station keeping
+  added_mass: false            # water accelerated with the links and payload
+  turbidity: false             # murky water: keypoints fade, pixel noise, outliers
+  # 3. Object / payload level
+  object_hydrodynamics: false  # drag + lift + Morison inertia on the connector and cables
+  wake_interference: false     # water pushed by the moving gripper reaching the unsecured object
+  object_buoyancy: false       # payload net buoyancy different from design (+ lifts, - sinks)
+  squeeze_film: false          # water film squeezed between approaching pads and the object
+  wet_friction: false          # lower pad friction, micro-slip
+
+# Out of scope: not part of 'all' or of uuv / arm / object. Turbidity degrades the camera detections,
+# which is a perception problem, not the control problem studied here. Switch it on by name if needed:
+# --disturbances all,+turbidity
+out_of_scope: [turbidity]
+
+# For every varied parameter the ood band lies beyond the train range AND inside the vehicle envelope
+# (so the envelope never pulls an ood value back into training); {abs: [lo, hi]} = magnitude with a
+# random sign. train_wide spans train + ood; ood_hard lies beyond ood where the envelope allows.
+# A profile without an entry here gets the NOMINAL parameters of that plug-in.
+# Only these are randomised (train / ood ranges) and scaled by the severity s; all other enabled
+# disturbances always use their nominal values.
+variable: [steady_current, orbital_waves, thruster_wake, mass_shift, object_buoyancy]
+
+pre_roll: 3.0   # [s] the disturbed system runs this long before the task starts
+
+# Limits of the vehicle's (robust) station keeping: parameters are clipped to these ranges.
+vehicle_envelope:
+  max_severity: 2.0      # vehicle-level disturbances
+  steady_current: {speed: [null, 0.60], tidal_amplitude: [null, 0.15]}   # rated for <= 0.75 m/s (1.5 kn) total
+  orbital_waves:  {depth: [12.0, null], max_orbit_radius: [null, 0.20]}   # >= 12 m deep; wave orbit at work depth <= 20 cm
+  control_jitter: {thruster_lag: [null, 0.20], update_hz: [10.0, null], deadband: [null, 5.0],
+                   quantization: [null, 2.0], nav_pos_noise: [null, 0.012], nav_att_noise_deg: [null, 0.8]}
+  mass_shift:     {cg_shift: [null, 0.01], ballast_force: [-40.0, 40.0]}
+  thruster_wake:  {reach: [null, 0.25]}
+  base_coupling:  {thruster_lag: [null, 0.20], metacentric_height: [0.12, null], sk_bandwidth: [1.0, null],
+                   sk_damping: [0.8, null], max_force: [250.0, null], max_torque: [60.0, null]}
+
+plugins:
+  steady_current:
+    nominal: {speed: 0.15, direction_deg: 30.0, elevation_deg: 0.0, tidal_amplitude: 0.1, tidal_period: 600.0,
+              tidal_rotation_deg_per_min: 2.0, turbulence: 0.02, turbulence_tau: 2.0}
+    train:   {speed: [0.0, 0.25], direction_deg: [0.0, 360.0], elevation_deg: [-5.0, 5.0],
+              tidal_amplitude: [0.0, 0.10], tidal_period: [300.0, 900.0], tidal_rotation_deg_per_min: [-5.0, 5.0],
+              turbulence: [0.0, 0.03], turbulence_tau: [2.0, 4.0]}
+    ood:     {speed: [0.25, 0.40], direction_deg: [0.0, 360.0], elevation_deg: {abs: [5.0, 8.0]},
+              tidal_amplitude: [0.10, 0.15], tidal_period: [300.0, 900.0], tidal_rotation_deg_per_min: {abs: [5.0, 8.0]},
+              turbulence: [0.03, 0.06], turbulence_tau: [0.5, 2.0]}
+    train_wide: {speed: [0.0, 0.40], direction_deg: [0.0, 360.0], elevation_deg: [-8.0, 8.0],
+              tidal_amplitude: [0.0, 0.15], tidal_period: [300.0, 900.0], tidal_rotation_deg_per_min: [-8.0, 8.0],
+              turbulence: [0.0, 0.06], turbulence_tau: [0.5, 4.0]}
+    ood_hard: {speed: [0.40, 0.45], direction_deg: [0.0, 360.0], elevation_deg: {abs: [8.0, 10.0]},
+              tidal_amplitude: 0.15, tidal_period: [300.0, 900.0], tidal_rotation_deg_per_min: {abs: [8.0, 10.0]},
+              turbulence: [0.06, 0.07], turbulence_tau: [0.4, 0.5]}
+    # narrowed task (config/task_rb_narrow.yaml, profile 'narrow'): a strong steady current from any direction,
+    # no tidal change, light turbulence. Used with --disturbances steady_current (everything else calm).
+    narrow:   {speed: [0.30, 0.50], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+    # generalisation tests of the narrowed task only (not trained on): weaker and stronger currents
+    narrow_slow: {speed: [0.05, 0.30], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+    narrow_fast: {speed: [0.50, 0.60], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+    # ablation study: current-speed sweep (trained on 0.30-0.50) and the narrowed current with placement variation
+    narrow_v10: {speed: [0.05, 0.15], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+    narrow_v20: {speed: [0.15, 0.25], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+    narrow_v30: {speed: [0.25, 0.35], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+    narrow_v40: {speed: [0.35, 0.45], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+    narrow_v50: {speed: [0.45, 0.55], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+    narrow_v58: {speed: [0.55, 0.60], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+    narrow_ood: {speed: [0.30, 0.50], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+    narrow_ood_hard: {speed: [0.30, 0.50], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+    narrow_turb: {speed: [0.30, 0.50], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.05, 0.08], turbulence_tau: [0.5, 1.5]}       # gusty: never trained on
+    narrow_place: {speed: [0.30, 0.50], direction_deg: [0.0, 360.0], elevation_deg: 0.0,
+              tidal_amplitude: 0.0, tidal_period: 600.0, tidal_rotation_deg_per_min: 0.0,
+              turbulence: [0.0, 0.02], turbulence_tau: [2.0, 4.0]}
+
+  internal_waves:             # interface_height is a world z [m] (workspace is at ~0.35-0.5 m)
+    nominal: {interface_height: 0.45, amplitude: 0.15, period: 40.0, thickness: 0.08, density_jump: 1.5,
+              shear_speed: 0.08}
+    train:   {interface_height: [0.30, 0.60], amplitude: [0.05, 0.25], period: [20.0, 90.0],
+              thickness: [0.03, 0.15], density_jump: [0.5, 3.0], shear_speed: [0.02, 0.12]}
+    ood:     {interface_height: [0.35, 0.55], amplitude: [0.15, 0.30], period: [10.0, 20.0],
+              thickness: [0.02, 0.05], density_jump: [3.0, 5.0], shear_speed: [0.12, 0.20]}
+
+  orbital_waves:               # deep-water Airy waves
+    nominal: {height: 0.5, period: 6.0, depth: 18.0, direction_deg: 0.0, direction_spread_deg: 15.0, components: 3, max_orbit_radius: 0.20}
+    train:   {height: [0.2, 1.0], period: [4.0, 7.0], depth: [15.0, 30.0], direction_deg: [0.0, 360.0],
+              direction_spread_deg: 15.0, components: 3, max_orbit_radius: 0.20}
+    ood:     {height: [1.0, 1.8], period: [7.0, 11.0], depth: [12.0, 15.0], direction_deg: [0.0, 360.0],
+              direction_spread_deg: 25.0, components: 3, max_orbit_radius: 0.20}
+    train_wide: {height: [0.2, 1.8], period: [4.0, 11.0], depth: [12.0, 30.0], direction_deg: [0.0, 360.0],
+              direction_spread_deg: [15.0, 25.0], components: 3, max_orbit_radius: 0.20}
+    ood_hard: {height: [1.8, 2.0], period: [11.0, 12.0], depth: 12.0, direction_deg: [0.0, 360.0],
+              direction_spread_deg: 25.0, components: 3, max_orbit_radius: 0.20}
+
+  thruster_wake:               # jet = sqrt(2 T / (rho A_disk)); workspace sees reach * jet,
+                               # limited to max_wash_speed [m/s] (thrusters are angled away from the arm)
+    nominal: {reach: 0.08, turbulence_intensity: 0.4, mean_fraction: 0.3, mean_direction: [0.0, 0.0, -1.0],
+              prop_diameter: 0.10, n_thrusters: 4, idle_thrust: 40.0, turbulence_tau: 0.4,
+              apply_to: [arm, object, cables], max_wash_speed: 0.3}
+    train:   {reach: [0.03, 0.12], turbulence_intensity: [0.3, 0.6], mean_fraction: [0.1, 0.4],
+              mean_direction: [0.0, 0.0, -1.0], prop_diameter: 0.10, n_thrusters: 4, idle_thrust: [20.0, 60.0],
+              turbulence_tau: [0.4, 0.8], apply_to: [arm, object, cables], max_wash_speed: 0.3}
+    ood:     {reach: [0.12, 0.25], turbulence_intensity: [0.6, 0.9], mean_fraction: [0.4, 0.6],
+              mean_direction: [0.0, 0.0, -1.0], prop_diameter: 0.10, n_thrusters: 4, idle_thrust: [60.0, 100.0],
+              turbulence_tau: [0.1, 0.4], apply_to: [arm, object, cables], max_wash_speed: 0.3}
+    train_wide: {reach: [0.03, 0.25], turbulence_intensity: [0.3, 0.9], mean_fraction: [0.1, 0.6],
+              mean_direction: [0.0, 0.0, -1.0], prop_diameter: 0.10, n_thrusters: 4, idle_thrust: [20.0, 100.0],
+              turbulence_tau: [0.1, 0.8], apply_to: [arm, object, cables], max_wash_speed: 0.3}
+    ood_hard: {reach: 0.25, turbulence_intensity: [0.9, 1.0], mean_fraction: [0.6, 0.7],
+              mean_direction: [0.0, 0.0, -1.0], prop_diameter: 0.10, n_thrusters: 4, idle_thrust: [100.0, 110.0],
+              turbulence_tau: [0.08, 0.1], apply_to: [arm, object, cables], max_wash_speed: 0.3}
+
+  control_jitter:              # needs a floating vehicle
+    nominal: {nav_pos_noise: 0.003, nav_att_noise_deg: 0.2, nav_bias_walk: 0.0005, nav_bias_walk_deg: 0.02,
+              update_hz: 10.0, deadband: 3.0, quantization: 1.0, thruster_lag: 0.20}
+    train:   {nav_pos_noise: [0.001, 0.006], nav_att_noise_deg: [0.05, 0.4], nav_bias_walk: [0.0, 0.001],
+              nav_bias_walk_deg: [0.0, 0.05], update_hz: [6.0, 20.0], deadband: [0.0, 5.0], quantization: [0.0, 2.0],
+              thruster_lag: [0.1, 0.3]}
+    ood:     {nav_pos_noise: [0.006, 0.012], nav_att_noise_deg: [0.4, 0.8], nav_bias_walk: [0.001, 0.003],
+              nav_bias_walk_deg: [0.05, 0.1], update_hz: [4.0, 6.0], deadband: [5.0, 10.0], quantization: [2.0, 4.0],
+              thruster_lag: [0.3, 0.5]}
+
+  mass_shift:                  # needs a floating vehicle
+    nominal: {cg_shift: 0.005, cg_period: 20.0, ballast_force: 10.0, ballast_time: 10.0, ballast_start_max: 10.0}
+    train:   {cg_shift: [0.0, 0.006], cg_period: [15.0, 40.0], ballast_force: [0.0, 20.0], ballast_time: [6.0, 20.0],
+              ballast_start_max: 15.0}
+    ood:     {cg_shift: [0.006, 0.01], cg_period: [5.0, 15.0], ballast_force: [20.0, 40.0], ballast_time: [2.0, 6.0],
+              ballast_start_max: 15.0}
+    train_wide: {cg_shift: [0.0, 0.01], cg_period: [5.0, 40.0], ballast_force: [0.0, 40.0], ballast_time: [2.0, 20.0],
+              ballast_start_max: 15.0}
+    ood_hard: {cg_shift: 0.01, cg_period: [4.0, 5.0], ballast_force: 40.0, ballast_time: [1.5, 2.0],
+              ballast_start_max: 15.0}
+
+  link_hydrodynamics:          # scales MuJoCo's ellipsoid drag / lift coefficients on the arm
+    nominal: {drag_scale: 1.0, lift_scale: 1.0}
+    train:   {drag_scale: [0.7, 1.4], lift_scale: [0.7, 1.4]}
+    ood:     {drag_scale: [1.4, 1.8], lift_scale: [1.4, 1.8]}
+
+  vortex_shedding:             # F = 0.5 rho C_L D L U^2 sin(2 pi St U/D t)
+    nominal: {strouhal: 0.2, lift_coeff: 0.5, min_speed: 0.02, apply_to: [arm, cables]}
+    train:   {strouhal: [0.18, 0.22], lift_coeff: [0.3, 0.8], min_speed: 0.02, apply_to: [arm, cables]}
+    ood:     {strouhal: [0.18, 0.22], lift_coeff: [0.8, 1.2], min_speed: 0.02, apply_to: [arm, cables]}
+
+  base_coupling:               # floating 250 kg vehicle + station-keeping thrusters
+                               # centre of buoyancy above the centre of gravity (passive roll/pitch stability)
+    nominal: {sk_bandwidth: 1.5, sk_damping: 1.0, sk_integral: 0.3, max_force: 300.0, max_torque: 80.0,
+              thruster_lag: 0.1, update_hz: 50.0, hull_cd: [1.0, 1.1, 1.2], cp_offset: [0.05, 0.0, 0.08],
+              metacentric_height: 0.15, rot_damping: 20.0, added_mass_ratio: [0.6, 0.9, 1.2],
+              added_inertia_ratio: [1.0, 1.0, 0.8]}
+    train:   {sk_bandwidth: [1.0, 2.0], sk_damping: [0.8, 1.2], sk_integral: [0.2, 0.5], max_force: [250.0, 400.0],
+              max_torque: [60.0, 100.0], thruster_lag: [0.05, 0.15], update_hz: 50.0, hull_cd: [1.0, 1.1, 1.2],
+              cp_offset: [0.05, 0.0, 0.08], metacentric_height: [0.12, 0.20], rot_damping: 20.0,
+              added_mass_ratio: [0.6, 0.9, 1.2], added_inertia_ratio: [1.0, 1.0, 0.8]}
+    ood:     {sk_bandwidth: [0.6, 1.0], sk_damping: [0.6, 0.8], sk_integral: [0.1, 0.2], max_force: [150.0, 250.0],
+              max_torque: [40.0, 60.0], thruster_lag: [0.15, 0.3], update_hz: 50.0, hull_cd: [1.0, 1.1, 1.2],
+              cp_offset: [0.10, 0.0, 0.12], metacentric_height: [0.12, 0.14], rot_damping: 15.0,
+              added_mass_ratio: [0.6, 0.9, 1.2], added_inertia_ratio: [1.0, 1.0, 0.8]}
+
+  added_mass:                  # m_a = Ca * rho * V per body
+    nominal: {ca_arm: 0.8, ca_object: 1.0, ca_cables: 1.0, apply_to: [arm, object, cables]}
+    train:   {ca_arm: [0.6, 1.0], ca_object: [0.8, 1.2], ca_cables: [0.8, 1.2], apply_to: [arm, object, cables]}
+    ood:     {ca_arm: [1.0, 1.3], ca_object: [1.2, 1.5], ca_cables: [1.2, 1.5], apply_to: [arm, object, cables]}
+
+  turbidity:                   # attenuation c [1/m]: detection prob exp(-c (d - clear_range))
+    nominal: {attenuation: 0.5, clear_range: 0.2, pos_noise_per_m: 0.003, rot_noise_deg_per_m: 0.5,
+              outlier_rate: 0.01, extra_pixel_noise: 0.5}
+    train:   {attenuation: [0.2, 1.0], clear_range: 0.2, pos_noise_per_m: [0.001, 0.005],
+              rot_noise_deg_per_m: [0.2, 0.8], outlier_rate: [0.0, 0.02], extra_pixel_noise: [0.2, 1.0]}
+    ood:     {attenuation: [1.0, 2.0], clear_range: 0.15, pos_noise_per_m: [0.005, 0.010],
+              rot_noise_deg_per_m: [0.8, 1.5], outlier_rate: [0.02, 0.05], extra_pixel_noise: [1.0, 2.0]}
+
+  object_hydrodynamics:
+    nominal: {drag_scale: 1.0, lift_scale: 1.0}
+    train:   {drag_scale: [0.7, 1.4], lift_scale: [0.7, 1.4]}
+    ood:     {drag_scale: [1.4, 1.8], lift_scale: [1.4, 1.8]}
+
+  wake_interference:           # induced flow u = C * v_gripper * (R / d)^3 at the object
+    nominal: {coefficient: 0.5, radius: 0.06, apply_to: [object]}
+    train:   {coefficient: [0.2, 0.8], radius: 0.06, apply_to: [object]}
+    ood:     {coefficient: [0.8, 1.2], radius: 0.08, apply_to: [object]}
+
+  object_buoyancy:             # connector net vertical force [N] (+ up), cable density [kg/m^3]
+    nominal: {connector_net_force: -1.0, cable_density: 1300.0}
+    train:   {connector_net_force: [-3.0, 1.5], cable_density: [1050.0, 2000.0]}
+    ood:     {connector_net_force: [-5.0, -3.0], cable_density: [900.0, 1000.0]}
+    train_wide: {connector_net_force: [-5.0, 1.5], cable_density: [900.0, 2000.0]}
+    ood_hard: {connector_net_force: [-5.5, -5.0], cable_density: [880.0, 900.0]}
+
+  squeeze_film:                # Reynolds squeeze film between a pad and the connector housing;
+                               # gap_min = pad rubber compliance + surface roughness (film cannot get thinner)
+    nominal: {viscosity: 0.0011, gap_max: 0.004, gap_min: 0.0002, max_force: 10.0}
+    train:   {viscosity: [0.0009, 0.0014], gap_max: 0.004, gap_min: 0.0002, max_force: 10.0}
+    ood:     {viscosity: [0.0014, 0.0020], gap_max: 0.004, gap_min: 0.0002, max_force: 10.0}
+
+  wet_friction:                # friction drops from dry to wet values
+    nominal: {wet_factor: 0.6, film_time: 0.3}
+    train:   {wet_factor: [0.4, 0.8], film_time: [0.1, 0.6]}
+    ood:     {wet_factor: [0.25, 0.4], film_time: [0.6, 1.0]}

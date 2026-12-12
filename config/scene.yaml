@@ -1,0 +1,154 @@
+# Copyright 2026 Ciprian Dumitrache
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# The work site: vehicle with the Sawyer arm, panel with tray and receptacle, cables.
+
+simulation:
+  timestep: 0.002          # physics step [s]
+  control_hz: 50           # controller / RL rate [Hz]
+  settle_time: 3.0         # seconds of physics before every episode (cables come to rest)
+
+water:
+  enabled: true
+  density: 1025.0          # sea water [kg/m^3] (also used for buoyancy)
+  viscosity: 0.0011        # [Pa s]
+  current: [0.0, 0.0, 0.0] # water velocity in world frame [m/s] (MuJoCo 'wind')
+
+seafloor:
+  size: [3.0, 3.0]         # half extents [m]
+  friction: 0.8
+
+robot:
+  # Sawyer mounting flange on top of the vehicle (station-keeping pose)
+  base_pos: [0.0, 0.0, 0.45]
+  base_rpy: [0.0, 0.0, 0.0]
+  uuv_hull:
+    size: [0.35, 0.30, 0.15]       # half extents [m]
+    offset: [-0.10, 0.0, -0.152]   # hull centre in robot-base frame
+  # arm link buoyancy as a fraction of its weight (subsea arms are near neutral)
+  arm_buoyancy_ratio: 0.90
+  gripper:
+    max_opening: 0.080     # [m] distance between pads when fully open
+    grip_force: 40.0       # squeeze force per finger [N] (force-limited closing)
+    pad_friction: 1.2      # rubber pads
+    pad_length: 0.044      # [m] pad extent along the connector
+    mass: 0.85             # [kg] whole gripper incl. fingers
+
+cameras:
+  hull_camera:             # fixed on the UUV
+    pos: [0.27, 0.26, 0.03]
+    look_at: [0.50, 0.0, -0.02]
+    fovy: 62.0
+    resolution: [640, 480]
+  wrist_camera:            # on the gripper palm (datasets only)
+    pos: [-0.010, 0.068, 0.040]    # side of the palm, outside the receptacle face plate
+    look_at: [-0.20, 0.0, 0.105]   # past the connector nose towards the socket mouth
+    fovy: 70.0
+    resolution: [640, 480]
+
+connector:                 # the plug at the end of the target cable
+  housing_size: [0.050, 0.024, 0.020]  # length (along plug), width (gripped), height [m]
+  nose_size: [0.095, 0.016, 0.016]     # part that enters the receptacle
+  boot_length: 0.030                   # strain relief between housing and cable
+  boot_radius: 0.008
+  mass: 0.30                           # [kg] (connector body, in air)
+  friction: 0.6
+
+tray:                      # parking cradle; pos = grasp centre of the parked connector
+  pos: [0.60, -0.13, 0.42]
+  rpy: [0.0, 0.0, 0.0]     # yaw = direction the connector nose points
+  clearance: 0.003         # lateral clearance of the cradle guides [m]
+
+receptacle:                # socket; pos = centre of the mouth (funnel entry plane)
+  pos: [0.62, 0.13, 0.44]
+  rpy: [0.0, 0.0, 0.0]     # yaw = insertion direction
+  clearance: 0.0010        # per side between nose and channel [m]
+  depth: 0.060             # channel depth to the back stop [m]
+  funnel_depth: 0.016
+  funnel_extra: 0.012      # extra half-width of the funnel mouth [m]
+  face_half: 0.036         # half size of the orange face plate [m]
+  friction: 0.4
+
+junction_box:              # termination block at the far end of the scene (scenery cables)
+  pos: [1.36, 0.0, 0.16]
+  size: [0.10, 0.50, 0.16] # half extents [m]
+
+# Cables: elastic rods (MuJoCo cable plugin); the target cable carries the connector.
+cables:
+  - name: connector_cable
+    anchor: {type: fixed, pos: [0.345, 0.0, 0.03], direction: [1.0, 0.0, 0.0]}   # seabed termination box
+    path:                  # short slack loop on the seafloor in front of the vehicle, then
+      - [0.44, 0.0, 0.012]
+      - [0.52, 0.06, 0.012]
+      - [0.48, 0.15, 0.012]
+      - [0.40, 0.10, 0.03]
+      - [0.40, -0.04, 0.10]
+      - [0.41, -0.13, 0.22]
+      - [0.40, -0.13, 0.36]
+    end: connector
+    radius: 0.006
+    density: 1600.0
+    youngs_modulus: 3.0e7
+    shear_modulus: 1.0e7
+    damping: 0.002
+    segment_length: 0.05
+    friction: 0.7
+    color: [0.95, 0.75, 0.10, 1.0]
+
+  - name: straight_stiff_cable
+    anchor: {type: fixed, pos: [1.26, 0.35, 0.007], direction: [-1.0, 0.0, 0.0]}
+    path: []
+    end: [0.86, 0.35, 0.007]
+    radius: 0.006
+    density: 1600.0
+    youngs_modulus: 2.0e8
+    shear_modulus: 7.0e7
+    damping: 0.002
+    segment_length: 0.05
+    friction: 0.7
+    color: [0.10, 0.10, 0.12, 1.0]
+
+  - name: bendy_soft_cable
+    anchor: {type: fixed, pos: [1.26, 0.10, 0.007], direction: [-1.0, 0.0, 0.0]}
+    path:
+      - [1.10, 0.08, 0.007]
+      - [0.98, 0.16, 0.007]
+      - [1.02, 0.25, 0.007]
+    end: [1.12, 0.24, 0.007]
+    radius: 0.005
+    density: 1500.0
+    youngs_modulus: 2.0e6
+    shear_modulus: 7.0e5
+    damping: 0.001
+    segment_length: 0.05
+    friction: 0.7
+    color: [0.85, 0.20, 0.10, 1.0]
+
+# Extra static obstacles: type box | sphere | capsule | cylinder | ellipsoid
+props:
+  - name: seabed_termination      # where the target cable is clamped
+    type: box
+    pos: [0.30, 0.0, 0.03]
+    rpy: [0.0, 0.0, 0.0]
+    size: [0.04, 0.05, 0.03]
+    color: [0.85, 0.65, 0.10, 1.0]
+  - name: rock_1
+    type: ellipsoid
+    pos: [1.00, -0.88, 0.05]
+    rpy: [0.0, 0.0, 25.0]
+    size: [0.10, 0.07, 0.06]
+    color: [0.30, 0.30, 0.28, 1.0]
+
+task:
+  target_cable: connector_cable   # cable whose connector is picked and inserted

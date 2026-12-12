@@ -1,0 +1,217 @@
+# Copyright 2026 Ciprian Dumitrache
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# FINAL architecture (C-final): residual TD3 from zero in all motion phases, +-1.5 cm / +-4 deg plus timing and
+# stiffness, memory of 5 decisions, built against the four learning blockers found in the earlier runs:
+#   1. exploration noise swamped the mm precision   -> x0.25 noise in ALIGN / INSERT / HOLD, target smoothing 0.03
+#   2. corrections stayed tiny                      -> pull towards zero per phase: weak (0.03) where mm matter,
+#                                                      0.3 elsewhere (so the search starts where corrections pay)
+#   3. too little signal for so much randomness     -> asymmetric critic (privileged ground truth + the sea state),
+#                                                      3-step returns, align shaping x3 (potential-based, so it
+#                                                      cannot change the best policy), 1.5M steps, batch 512
+#   4. critic instability                           -> LayerNorm critics, lower learning rates, gradient clipping
+# Data: per episode nominal or train parameters, calm 25 % / partial 25 % / full waves 50 %; from 1M steps on also
+# train_wide (curriculum). Validation: nominal + train mix, 128 episodes with waves + 64 calm; best.zip = best sum.
+# use with: CABLE_TASK=config/task_rb_final.yaml python train.py --profile mix:nominal,train \
+#           --disturbances mix:0.25:0.25 --val-calm-episodes 64 ...   (see README.md)
+# Task / controller / perception / RL configuration
+
+episode:
+  max_time: 40.0               # [s] simulated time limit
+
+# Baseline controller (sim/controller.py). Every key is optional.
+controller:
+  style: palomeras2016
+  kp_pos: 2.0                  # [1/s] P gain (palomeras2016)
+  kp_rot: 2.0                  # [1/s]
+  spring_stiffness: 1500.0     # [N/m] equivalent compliance of the connector handle
+  pregrasp_height: 0.10        # [m]
+  lift_height: 0.07            # [m]
+  transfer_clearance: 0.06     # [m]
+  standoff: 0.045              # [m] tip in front of the funnel before insertion
+  max_speed: 0.15              # [m/s]
+  max_rot_speed: 0.8           # [rad/s]
+  descend_speed: 0.05          # [m/s]
+  insert_speed: 0.012          # [m/s] inside the funnel / channel
+  approach_speed: 0.04         # [m/s] free travel up to 5 mm before the funnel
+  insert_depth_margin: 0.003   # [m] stop this far before the back stop
+  close_time: 1.0              # [s]
+  hold_time: 0.6               # [s]
+  release: false               # open + retreat after seating
+  ki_pos: 3.0                  # [1/s] Cartesian integral gains (enhanced only)
+  ki_rot: 3.0
+  admittance_stiffness: 1500.0 # [N/m] (enhanced only)
+  admittance_limit: 0.006      # [m]
+  receptacle_tracking: 0.3     # continuous re-estimation of the receptacle during ALIGN/INSERT
+  insert_force_stop: 30.0      # [N]
+  abort_force: 150.0           # [N]
+  filter_alpha: 0.5            # smoothing of new camera estimates
+  gate_pos: 0.03               # [m] outlier gate for camera estimates
+  gate_rot_deg: 15.0
+
+# What the controller sees. It never reads world-frame ground truth.
+perception:
+  estimator: camera_perfect
+  cameras: [hull_camera]       # the wrist camera exists in the model (datasets) but is not used
+  rate_hz: 15.0
+  latency: 0.0                 # [s]
+  min_keypoints: 4
+  # while the gripper hides the receptacle, keep its last estimate (moved with the vehicle odometry)
+  landmark_hold_s: 10.0
+  fresh_age_s: 0.3
+  noisy_pnp:
+    sigma_px: 0.8
+    keypoint_dropout: 0.05
+    frame_dropout: 0.02
+
+# Ground-truth success definition (privileged, used only for labels/reward/evaluation)
+success:
+  depth_tolerance: 0.004       # [m] tip must be within this of the commanded seat depth
+  max_lateral: 0.0018          # [m] nose axis offset from the channel axis
+  max_angle_deg: 3.0
+  stable_time: 0.5             # [s] criteria must hold continuously
+failure:
+  max_socket_force: 120.0      # [N]
+  robot_collision_time: 0.10   # [s] sustained arm/gripper contact with the environment
+  max_penetration: 0.003       # [m] any contact deeper than this is reported as a physics fault
+  max_inhand_slip: 0.010       # [m] connector moved in the grasp
+  max_inhand_twist_deg: 25.0
+
+# Stability monitor (sim/stability.py): every episode is classed stable, marginal or unstable
+stability:
+  window: 1.0                  # [s]
+  hp_window: 0.5               # [s]
+  growth_windows: 4
+  osc_marginal_mm: 1.0         # TCP oscillation
+  osc_unstable_mm: 5.0         # ... growing faster than growth_unstable and larger than this ->
+  growth_unstable: 0.25        # [1/s]
+  decay_min: 0.10              # [1/s] slower decay than this counts as sustained
+  qd_osc_marginal: 0.05        # [rad/s] joint-velocity oscillation (chatter)
+  torque_sat_marginal: 0.05    # fraction of the episode with an arm joint at its torque limit
+  thrust_sat_marginal: 0.10    # fraction of the episode with a thruster axis saturated
+  force_chatter_marginal_N: 5.0
+  vehicle_osc_marginal_mm: 10.0
+  divergence:                  # loss of control: episode ends with failure "unstable:<what>"
+    track_err_m: 0.10          # TCP more than 10 cm off its command ...
+    track_err_time: 0.5        # ... for 0.5 s
+    vehicle_excursion_m: 0.5
+    vehicle_tilt_deg: 30.0
+    joint_speed_rad_s: 6.0
+
+# Residual RL action: bounded offset of the commanded TCP pose (robot base frame)
+residual:
+  enabled: false               # true while training / evaluating a policy
+  dofs: [x, y, z, yaw]         # subset of x y z roll pitch yaw
+  scale_pos: 0.015             # [m] action +-1 -> +-1.5 cm
+  scale_rot_deg: 4.0           # [deg]
+  active_phases: [PREGRASP, DESCEND, CLOSE, LIFT, TRANSFER, ALIGN, INSERT, HOLD]   # all motion phases
+  receptacle_frame_phases: [ALIGN, INSERT, HOLD]   # receptacle frame here, vehicle base frame before
+  timing: true                 # extra action: controller time scale (0 = pause ... 1 = baseline ... 1.25)
+  timing_range: [0.0, 1.25]
+  stiffness: true              # extra action: arm servo stiffness x k (damping x sqrt k)
+  stiffness_range: [0.5, 2.0]
+  smoothing: 0.5               # first-order filter on the offset (0 = none)
+  frame: receptacle            # x = insertion axis, y/z = sideways, yaw about the receptacle z (estimated pose)
+  privileged_critic: true      # asymmetric: the critic also sees ground truth + the sea state (the actor does not)
+  history: 5                   # memory: plug pose + wrist wrench of the last 5 decisions (C: 0)
+  decimation: 5                # policy acts every 5 control steps (10 Hz), action held in between
+
+reward:
+  progress: 10.0               # potential-based shaping weight (per metre to go)
+  align: 15.0                  # alignment shaping (potential-based): per 10 mm sideways / 10 deg tilt removed (C: 5)
+  action: 0.002                # small: a useful 10 mm correction must not cost more than it gains
+  action_rate: 0.005
+  socket_force: 0.002          # per N above 10 N
+  milestone: 1.0               # grasp verified, lifted, entered funnel, seated
+  success: 20.0
+  failure: -10.0
+
+# Domain randomization profiles (placement / hardware / perception). Each value is [min, max].
+randomization:
+  nominal: {}
+  train:
+    uuv_offset_pos: [0.0, 0.03]        # [m] station-keeping error of the base (random direction)
+    uuv_offset_yaw_deg: [0.0, 4.0]
+    water_density: [1000.0, 1040.0]
+    servo_gain_scale: [0.85, 1.15]     # per joint, unknown to the controller
+    receptacle_offset: [0.0, 0.01]     # [m] lateral offset of the receptacle (random direction)
+    receptacle_yaw_deg: [0.0, 5.0]   # magnitude, random sign
+    sigma_px: [0.0, 1.0]               # camera_noisy only
+    latency: [0.0, 0.06]               # camera modes only
+  ood:                                 # unseen combinations for the generalization study
+    uuv_offset_pos: [0.03, 0.045]
+    uuv_offset_yaw_deg: [4.0, 6.0]
+    water_density: [1040.0, 1060.0]
+    servo_gain_scale: [0.75, 0.85]
+    receptacle_offset: [0.01, 0.015]
+    receptacle_yaw_deg: [5.0, 7.0]   # magnitude, random sign
+    sigma_px: [1.0, 1.5]               # camera_noisy only (no effect with camera_perfect)
+    latency: [0.06, 0.10]
+  train_wide:                          # option C: training ranges widened to cover the OOD ranges (domain randomization)
+    uuv_offset_pos: [0.0, 0.045]
+    uuv_offset_yaw_deg: [0.0, 6.0]
+    water_density: [1000.0, 1060.0]
+    servo_gain_scale: [0.75, 1.15]
+    receptacle_offset: [0.0, 0.015]
+    receptacle_yaw_deg: [0.0, 7.0]   # magnitude, random sign
+    sigma_px: [0.0, 1.5]               # camera_noisy only (no effect with camera_perfect)
+    latency: [0.0, 0.10]
+  ood_hard:                            # parameters slightly beyond train_wide, but the NOMINAL sea state (disturbances.yaml has no ood_hard entries)
+    uuv_offset_pos: [0.045, 0.05]
+    uuv_offset_yaw_deg: [6.0, 6.5]
+    water_density: [1060.0, 1070.0]
+    servo_gain_scale: [0.70, 0.75]
+    receptacle_offset: [0.015, 0.018]
+    receptacle_yaw_deg: [7.0, 8.0]   # magnitude, random sign
+    sigma_px: [1.5, 1.8]               # camera_noisy only (no effect with camera_perfect)
+    latency: [0.10, 0.12]
+
+# Randomised scene layouts (made with layouts.py into config/layouts/)
+layouts:
+  count: {train: 24, val: 8, test: 12}
+  ranges:
+    train: {}
+    test: {}
+
+rl:
+  algorithm: td3
+  # one step = one policy decision = 5 control steps (residual.decimation), so an episode is about 250 steps
+  total_timesteps: 1500000     # about 7500 episodes
+  learning_starts: 5000        # warm-up with small random residuals (about 20 episodes)
+  critic_burn_in: 20000        # then only the critics learn for this many steps; the actor stays at zero
+  batch_size: 512
+  buffer_size: 1000000
+  learning_rate: 0.0001        # critics (C: 3e-4)
+  actor_learning_rate: 0.00005  # (C: 1e-4)
+  actor_reg_final: 0.1         # ... then released to 0.1, as in r1b-r3b (0.5 for 150k, then 0.1)
+  actor_reg_switch: 60000
+  actor_reg: 0.5               # actor loss = -Q / actor_q_ref + actor_reg * |a|^2  (pull towards the baseline)
+  actor_q_ref: 10.0            # about the size of the returns
+  gamma: 0.99                  # horizon about 10 s at 10 Hz
+  tau: 0.005
+  action_noise: 0.2            # exploration, per decision (held 0.1 s): 0.2 -> about 3 mm
+  noise_color: 0.0             # white exploration noise, as in r1b-r3b
+  action_noise_final: 0.2      # no annealing (as the first TD3 runs)
+  target_noise: 0.03           # TD3 target policy smoothing, ~0.5 mm (C: 0.1)
+  target_noise_clip: 0.08
+  net_arch: [256, 256]
+  critic_layer_norm: true      # LayerNorm in the critics (C: none)
+  noise_phase_scale: {ALIGN: 0.25, INSERT: 0.25, HOLD: 0.25}   # exploration noise x0.25 where mm matter
+  actor_reg_phase: {ALIGN: 0.03, INSERT: 0.03, HOLD: 0.03, other: 0.3}   # replaces actor_reg / actor_reg_final
+  n_steps: 3                   # 3-step returns (credit for a correction reaches back 0.3 s faster)
+  max_grad_norm: 10.0
+  curriculum:
+    - {at: 1000000, profiles: [nominal, train, train_wide]}
+  val_every: 50000
+  val_episodes: 128

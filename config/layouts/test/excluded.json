@@ -1,0 +1,21 @@
+{
+ "rule": "the baseline must solve the layout in calm water (current code)",
+ "checked": "2026-11-29 10:09",
+ "layouts": [
+  "test_001",
+  "test_003",
+  "test_004",
+  "test_005",
+  "test_009",
+  "test_012",
+  "test_013",
+  "test_018",
+  "test_019",
+  "test_020",
+  "test_021",
+  "test_022"
+ ],
+ "excluded": {
+  "test_012": "seed 10001: done_but_not_seated; seed 10013: done_but_not_seated"
+ }
+}
