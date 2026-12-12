@@ -1,0 +1,257 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="sawyer">
+  <compiler angle="radian" meshdir="assets" autolimits="true" />
+  <default>
+    <default class="sawyer">
+      <material specular="0.5" shininess="0.25" />
+      <joint axis="0 0 1" />
+      <general dyntype="none" biastype="affine" />
+      <default class="visual">
+        <geom group="2" type="mesh" contype="0" conaffinity="0" />
+      </default>
+      <default class="collision">
+        <geom group="3" type="capsule" rgba="0.5 0.5 0.5 1" contype="1" conaffinity="3" fluidshape="ellipsoid" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" />
+        <default class="eef_collision">
+          <geom type="cylinder" />
+        </default>
+      </default>
+      <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4" />
+      <default class="large_joint">
+        <joint frictionloss="0.3" armature="1" damping="0.1" />
+        <general gainprm="800" biasprm="0 -800 -80" forcerange="-80 80" />
+      </default>
+      <default class="medium_joint">
+        <joint frictionloss="0.3" armature="1" damping="0.1" />
+        <general gainprm="800" biasprm="0 -800 -80" forcerange="-40 40" />
+      </default>
+      <default class="small_joint">
+        <joint frictionloss="0.1" armature="1" damping="0.1" />
+        <general gainprm="500" biasprm="0 -500 -50" forcerange="-9 9" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material class="sawyer" name="red" rgba="0.5 0.1 0.1 1" />
+    <material class="sawyer" name="black" rgba="0.2 0.2 0.2 1" />
+    <material class="sawyer" name="white" rgba="1 1 1 1" />
+    <material class="sawyer" name="off_white" rgba="0.792157 0.819608 0.929412 1" />
+    <material class="sawyer" name="Mtl3" rgba="0.168627 0.152941 0.141176 1" />
+    <material class="sawyer" name="Mtl4" rgba="1 0.403922 0.121569 1" />
+    <material class="sawyer" name="Mtl7" rgba="0.250980 0.250980 0.250980 1" />
+    <material class="sawyer" name="dark_black" specular="0.0" shininess="0.25" rgba="0 0 0 1" />
+    <material class="sawyer" name="Mtl5.001" rgba="0.870588 0.309804 0.086275 1" />
+    <material class="sawyer" name="Mtl7.001" rgba="0.698039 0.698039 0.698039 1" />
+    <material class="sawyer" name="Mtl5.002" rgba="0.105882 0.105882 0.105882 1" />
+    <material class="sawyer" name="Mtl6.002" rgba="0.749020 0.749020 0.749020 1" />
+    <material class="sawyer" name="Mtl4_001" rgba="0.866667 0.905882 1 1" />
+    <material class="sawyer" name="Mtl5_001" rgba="0.501961 0.501961 0.501961 1" />
+    <mesh file="pedestal.obj" />
+    <mesh file="base_0.obj" />
+    <mesh file="base_1.obj" />
+    <mesh file="l0_0.obj" />
+    <mesh file="l0_1.obj" />
+    <mesh file="l0_2.obj" />
+    <mesh file="l0_3.obj" />
+    <mesh file="l0_4.obj" />
+    <mesh file="l0_5.obj" />
+    <mesh file="l0_6.obj" />
+    <mesh file="l1_0.obj" />
+    <mesh file="l1_1.obj" />
+    <mesh file="l1_2.obj" />
+    <mesh file="l2_0.obj" />
+    <mesh file="l2_1.obj" />
+    <mesh file="l2_2.obj" />
+    <mesh file="l2_3.obj" />
+    <mesh file="l2_4.obj" />
+    <mesh file="l3_0.obj" />
+    <mesh file="l3_1.obj" />
+    <mesh file="l3_2.obj" />
+    <mesh file="l3_3.obj" />
+    <mesh file="l4_0.obj" />
+    <mesh file="l4_1.obj" />
+    <mesh file="l4_2.obj" />
+    <mesh file="l4_3.obj" />
+    <mesh file="l4_4.obj" />
+    <mesh file="l4_5.obj" />
+    <mesh file="l4_6.obj" />
+    <mesh file="l4_7.obj" />
+    <mesh file="l5_0.obj" />
+    <mesh file="l5_1.obj" />
+    <mesh file="l5_2.obj" />
+    <mesh file="l5_3.obj" />
+    <mesh file="l5_4.obj" />
+    <mesh file="l6_0.obj" />
+    <mesh file="l6_1.obj" />
+    <mesh file="l6_2.obj" />
+    <mesh file="l6_3.obj" />
+    <mesh file="l6_4.obj" />
+    <mesh file="l6_5.obj" />
+    <mesh file="head_0.obj" />
+    <mesh file="head_2.obj" />
+    <mesh file="head_3.obj" />
+    <mesh file="head_5.obj" />
+    <mesh file="head_6.obj" />
+    <mesh file="head_7.obj" />
+    <mesh file="head_8.obj" />
+    <mesh file="head_9.obj" />
+  </asset>
+  <worldbody>
+    <body name="base" childclass="sawyer" pos="0 0 0.45" quat="1 0 0 0" gravcomp="1">
+      <inertial pos="-0.1 0 -0.152" mass="250" diaginertia="9.375 12.0833 17.7083" />
+      <joint name="uuv_surge" type="slide" axis="1 0 0" pos="-0.1 0 -0.152" armature="0" damping="0" limited="false" />
+      <joint name="uuv_sway" type="slide" axis="0 1 0" pos="-0.1 0 -0.152" armature="0" damping="0" limited="false" />
+      <joint name="uuv_heave" type="slide" axis="0 0 1" pos="-0.1 0 -0.152" armature="0" damping="0" limited="false" />
+      <joint name="uuv_yaw" type="hinge" axis="0 0 1" pos="-0.1 0 -0.152" armature="0" damping="0" limited="false" />
+      <joint name="uuv_pitch" type="hinge" axis="0 1 0" pos="-0.1 0 -0.152" armature="0" damping="0" limited="false" />
+      <joint name="uuv_roll" type="hinge" axis="1 0 0" pos="-0.1 0 -0.152" armature="0" damping="0" limited="false" />
+      <geom mesh="base_0" material="black" class="visual" />
+      <geom mesh="base_1" material="red" class="visual" />
+      <body name="right_l0" pos="0 0 0.08" gravcomp="1">
+        <inertial mass="5.3213" pos="0.0243645 0.0109688 0.143631" quat="0.894821 0.0089945 -0.17028 0.412576" diaginertia="0.0651599 0.0510954 0.0186221" />
+        <joint name="right_j0" class="large_joint" range="-3.0503 3.0503" />
+        <geom mesh="l0_0" material="Mtl7" class="visual" />
+        <geom mesh="l0_1" material="off_white" class="visual" />
+        <geom mesh="l0_2" material="red" class="visual" />
+        <geom mesh="l0_3" material="Mtl4" class="visual" />
+        <geom mesh="l0_4" material="Mtl3" class="visual" />
+        <geom mesh="l0_5" material="white" class="visual" />
+        <geom mesh="l0_6" material="black" class="visual" />
+        <geom class="collision" fromto="0 0 -0.005 0 0 0.25" size="0.07" />
+        <body name="head" pos="0 0 0.2965" gravcomp="1">
+          <inertial mass="1.5795" pos="0.00532226 -2.65473e-05 0.1021" quat="0.999993 7.08384e-05 -0.00359812 -0.000626267" diaginertia="0.0118334 0.00827097 0.00496582" />
+          <geom mesh="head_0" material="black" class="visual" />
+          <geom mesh="head_2" material="off_white" class="visual" />
+          <geom mesh="head_3" material="Mtl7" class="visual" />
+          <geom mesh="head_5" material="black" class="visual" />
+          <geom mesh="head_6" material="white" class="visual" />
+          <geom mesh="head_7" material="dark_black" class="visual" />
+          <geom mesh="head_8" material="red" class="visual" />
+          <geom mesh="head_9" material="Mtl5.001" class="visual" />
+          <geom class="collision" fromto="-0.005 0 0.02 -0.005 0 0.205" size="0.04" />
+          <geom class="collision" type="box" pos="0.025 0 0.1" size="0.01 0.13 0.08" />
+        </body>
+        <body name="right_l1" pos="0.081 0.05 0.237" quat="1 -1 1 1" gravcomp="1">
+          <inertial mass="4.505" pos="-0.0030849 -0.026811 0.092521" quat="0.424888 0.891987 0.132364 -0.0794294" diaginertia="0.0224339 0.0221624 0.00970971" />
+          <joint name="right_j1" class="large_joint" range="-3.8095 2.2736" />
+          <geom mesh="l1_0" material="black" class="visual" />
+          <geom mesh="l1_1" material="red" class="visual" />
+          <geom mesh="l1_2" material="white" class="visual" />
+          <geom class="collision" fromto="0 0 -0.06 0 0 0.13" size="0.068" />
+          <body name="right_l2" pos="0 -0.14 0.1425" quat="1 1 0 0" gravcomp="1">
+            <inertial mass="1.745" pos="-0.00016044 -0.014967 0.13582" quat="0.707831 -0.0524761 0.0516006 0.702537" diaginertia="0.0257928 0.025506 0.00292516" />
+            <joint name="right_j2" class="medium_joint" range="-3.0426 3.0426" />
+            <geom mesh="l2_0" material="off_white" class="visual" />
+            <geom mesh="l2_1" material="Mtl5.002" class="visual" />
+            <geom mesh="l2_2" material="white" class="visual" />
+            <geom mesh="l2_3" material="black" class="visual" />
+            <geom mesh="l2_4" material="red" class="visual" />
+            <geom class="collision" fromto="0 0 -0.15 0 0 0.26" size="0.055" />
+            <body name="right_l3" pos="0 -0.042 0.26" quat="1 -1 0 0" gravcomp="1">
+              <inertial mass="2.5097" pos="-0.0048135 -0.0281 -0.084154" quat="0.902999 0.385391 -0.0880901 0.168247" diaginertia="0.0102404 0.0096997 0.00369622" />
+              <joint name="right_j3" class="medium_joint" range="-3.0439 3.0439" />
+              <geom mesh="l3_0" material="off_white" class="visual" />
+              <geom mesh="l3_1" material="red" class="visual" />
+              <geom mesh="l3_2" material="white" class="visual" />
+              <geom mesh="l3_3" material="black" class="visual" />
+              <geom class="collision" fromto="0 0 -0.115 0 0 0.03" size="0.055" />
+              <body name="right_l4" pos="0 -0.125 -0.1265" quat="1 1 0 0" gravcomp="1">
+                <inertial mass="1.1136" pos="-0.00188917 0.00689948 0.134095" quat="0.803247 0.031244 -0.0298409 0.594077" diaginertia="0.0136555 0.0135498 0.00127385" />
+                <joint name="right_j4" class="small_joint" range="-2.9761 2.9761" />
+                <geom mesh="l4_0" material="Mtl7" class="visual" />
+                <geom mesh="l4_1" material="black" class="visual" />
+                <geom mesh="l4_2" material="Mtl6.002" class="visual" />
+                <geom mesh="l4_3" material="white" class="visual" />
+                <geom mesh="l4_4" material="off_white" class="visual" />
+                <geom mesh="l4_5" material="dark_black" class="visual" />
+                <geom mesh="l4_6" material="red" class="visual" />
+                <geom mesh="l4_7" material="black" class="visual" />
+                <geom class="collision" fromto="0 0 -0.13 0 0 0.27" size="0.045" />
+                <body name="right_l5" pos="0 0.031 0.275" quat="1 -1 0 0" gravcomp="1">
+                  <inertial mass="1.5625" pos="0.0061133 -0.023697 0.076416" quat="0.404076 0.9135 0.0473125 0.00158335" diaginertia="0.00474131 0.00422857 0.00190672" />
+                  <joint name="right_j5" class="small_joint" range="-2.9761 2.9761" />
+                  <geom mesh="l5_0" material="Mtl5_001" class="visual" />
+                  <geom mesh="l5_1" material="Mtl4_001" class="visual" />
+                  <geom mesh="l5_2" material="white" class="visual" />
+                  <geom mesh="l5_3" material="red" class="visual" />
+                  <geom mesh="l5_4" material="black" class="visual" />
+                  <geom fromto="0 0 -0.02 0 0 0.1" size="0.045" class="collision" />
+                  <geom fromto="0 0 0.105 0 -0.082 0.105" size="0.045" class="collision" />
+                  <body name="right_l6" pos="0 -0.11 0.1053" quat="0.0616248 0.06163 -0.704416 0.704416" gravcomp="1">
+                    <inertial mass="0.3292" pos="-8.0726e-06 0.0085838 -0.0049566" quat="0.479044 0.515636 -0.513069 0.491321" diaginertia="0.000360268 0.000311078 0.000214984" />
+                    <joint name="right_j6" class="small_joint" range="-4.7124 4.7124" />
+                    <geom mesh="l6_0" material="Mtl4" class="visual" />
+                    <geom mesh="l6_1" material="white" class="visual" />
+                    <geom mesh="l6_2" material="red" class="visual" />
+                    <geom mesh="l6_3" material="black" class="visual" />
+                    <geom mesh="l6_4" material="black" class="visual" />
+                    <geom mesh="l6_5" material="black" class="visual" />
+                    <geom class="eef_collision" size="0.045 0.02" />
+                    <site name="attachment_site" pos="0 0 0.0245" quat="0 0 0 1" />
+                    <body name="gripper" pos="0 0 0.0245" quat="0 0 0 1" gravcomp="1">
+                      <inertial pos="0 0 0.03" mass="0.75" diaginertia="0.0009 0.0006 0.00075" />
+                      <site name="ft_site" pos="0 0 0" size="0.006" rgba="1 1 0 0.4" group="4" />
+                      <site name="tcp" pos="0 0 0.102" size="0.004" rgba="1 0 0 0.6" group="4" />
+                      <geom name="gripper_flange" type="cylinder" size="0.038 0.01" rgba="0.35 0.37 0.4 1" pos="0 0 0.01" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="4" fluidshape="ellipsoid" mass="0" />
+                      <geom name="gripper_palm" type="box" size="0.022 0.056 0.016" rgba="0.2 0.33 0.45 1" pos="0 0 0.036" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="4" fluidshape="ellipsoid" mass="0" />
+                      <geom name="wrist_camera_housing" type="box" size="0.012 0.016 0.012" rgba="0.08 0.08 0.1 1" pos="0.00792353 0.0744147 0.0338683" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="4" fluidshape="ellipsoid" mass="0" />
+                      <camera name="wrist_camera" pos="-0.01 0.068 0.04" fovy="70.0" xyaxes="0.336964 -0.941517 0 -0.288657 -0.103309 -0.951843" mode="fixed" />
+                      <body name="finger_left" pos="0 0 0.052" gravcomp="1">
+                        <inertial pos="0 0.008 0.035" mass="0.05" diaginertia="2e-5 2e-5 6e-6" />
+                        <joint name="finger_left_joint" type="slide" axis="0 1 0" range="0 0.038" damping="4" armature="0.1" frictionloss="0.3" />
+                        <geom name="finger_left_link" type="box" size="0.022 0.004 0.034" rgba="0.55 0.6 0.66 1" pos="0 0.01 0.034" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="4" fluidshape="ellipsoid" mass="0" />
+                        <geom name="finger_left_pad" type="box" size="0.022 0.002 0.016" rgba="0.08 0.08 0.09 1" pos="0 0.004 0.05" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="4" fluidshape="ellipsoid" friction="1.2 0.02 0.0005" mass="0" priority="1" />
+                      </body>
+                      <body name="finger_right" pos="0 0 0.052" gravcomp="1">
+                        <inertial pos="0 -0.008 0.035" mass="0.05" diaginertia="2e-5 2e-5 6e-6" />
+                        <joint name="finger_right_joint" type="slide" axis="0 -1 0" range="0 0.038" damping="4" armature="0.1" frictionloss="0.3" />
+                        <geom name="finger_right_link" type="box" size="0.022 0.004 0.034" rgba="0.55 0.6 0.66 1" pos="0 -0.01 0.034" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="4" fluidshape="ellipsoid" mass="0" />
+                        <geom name="finger_right_pad" type="box" size="0.022 0.002 0.016" rgba="0.08 0.08 0.09 1" pos="0 -0.004 0.05" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="4" fluidshape="ellipsoid" friction="1.2 0.02 0.0005" mass="0" priority="1" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <geom name="uuv_hull" type="box" size="0.35 0.3 0.15" rgba="0.95 0.62 0.08 1" pos="-0.1 0 -0.152" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.8 0.02 0.0005" material="uuv_paint" fluidshape="ellipsoid" />
+      <geom name="uuv_skid_left" type="box" size="0.3325 0.025 0.03" rgba="0.2 0.2 0.22 1" pos="-0.1 0.26 -0.332" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="uuv_skid_right" type="box" size="0.3325 0.025 0.03" rgba="0.2 0.2 0.22 1" pos="-0.1 -0.26 -0.332" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="uuv_thruster_0" type="cylinder" size="0.06 0.05" rgba="0.15 0.15 0.17 1" pos="-0.5 0.18 -0.152" quat="0.707107 0 0.707107 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="uuv_thruster_1" type="cylinder" size="0.06 0.05" rgba="0.15 0.15 0.17 1" pos="-0.5 -0.18 -0.152" quat="0.707107 0 0.707107 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="hull_camera_housing" type="box" size="0.03 0.02 0.022" rgba="0.1 0.1 0.12 1" pos="0.252949 0.279275 0.0337067" quat="0.267763 0.231958 -0.612301 -0.706814" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <camera name="hull_camera" pos="0.27 0.26 0.03" fovy="62.0" xyaxes="-0.748997 -0.662574 0 0.0944608 -0.106782 0.989785" mode="fixed" />
+      <light name="uuv_light_0" pos="0.23 0.22 0.058" dir="0.833697 -0.495712 -0.243349" cutoff="55" exponent="6" diffuse="0.55 0.6 0.6" specular="0.15 0.15 0.15" castshadow="true" attenuation="1 0 0.25" />
+      <light name="uuv_light_1" pos="0.23 -0.22 0.058" dir="0.833697 0.495712 -0.243349" cutoff="55" exponent="6" diffuse="0.55 0.6 0.6" specular="0.15 0.15 0.15" castshadow="true" attenuation="1 0 0.25" />
+    </body>
+    <body name="uuv_target" mocap="true" pos="0 0 0.45" quat="1 0 0 0" />
+  </worldbody>
+  <contact>
+    <exclude body1="base" body2="right_l0" />
+  </contact>
+  <actuator>
+    <general name="a0" joint="right_j0" class="large_joint" ctrlrange="-3.6503 3.6503" />
+    <general name="a1" joint="right_j1" class="large_joint" ctrlrange="-4.4095 2.8736" />
+    <general name="a2" joint="right_j2" class="medium_joint" ctrlrange="-3.6426 3.6426" />
+    <general name="a3" joint="right_j3" class="medium_joint" ctrlrange="-3.6439 3.6439" />
+    <general name="a4" joint="right_j4" class="small_joint" ctrlrange="-3.5761 3.5761" />
+    <general name="a5" joint="right_j5" class="small_joint" ctrlrange="-3.5761 3.5761" />
+    <general name="a6" joint="right_j6" class="small_joint" ctrlrange="-5.3124 5.3124" />
+    <general name="gripper" tendon="grip_tendon" ctrlrange="-0.03 0.038" forcerange="-80 80" gainprm="3000" biasprm="0 -3000 -80" dyntype="none" biastype="affine" gaintype="fixed" />
+  </actuator>
+  <equality>
+    <weld name="uuv_station_keeping" body1="base" body2="uuv_target" solref="0.03 1" solimp="0.95 0.99 0.001 0.5 2" />
+    <joint name="finger_coupling" joint1="finger_left_joint" joint2="finger_right_joint" polycoef="0 1 0 0 0" solref="0.004 1" />
+  </equality>
+  <tendon>
+    <fixed name="grip_tendon">
+      <joint joint="finger_left_joint" coef="0.5" />
+      <joint joint="finger_right_joint" coef="0.5" />
+    </fixed>
+  </tendon>
+  <sensor>
+    <force name="wrist_force" site="ft_site" />
+    <torque name="wrist_torque" site="ft_site" />
+  </sensor>
+</mujoco>

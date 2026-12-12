@@ -1,0 +1,343 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="sawyer_cable_lab">
+  <include file="sawyer_gripper.xml" />
+  <option timestep="0.002" integrator="Euler" cone="elliptic" impratio="10" density="1025" viscosity="0.0011" wind="0 0 0" />
+  <size memory="256M" />
+  <extension>
+    <plugin plugin="mujoco.elasticity.cable">
+      <instance name="connector_cable_elastic">
+        <config key="twist" value="1e+07" />
+        <config key="bend" value="3e+07" />
+        <config key="vmax" value="0" />
+      </instance>
+      <instance name="straight_stiff_cable_elastic">
+        <config key="twist" value="7e+07" />
+        <config key="bend" value="2e+08" />
+        <config key="vmax" value="0" />
+      </instance>
+      <instance name="bendy_soft_cable_elastic">
+        <config key="twist" value="700000" />
+        <config key="bend" value="2e+06" />
+        <config key="vmax" value="0" />
+      </instance>
+    </plugin>
+  </extension>
+  <statistic center="0.65 0 0.3" extent="1.4" />
+  <visual>
+    <headlight ambient="0.22 0.28 0.32" diffuse="0.35 0.4 0.42" specular="0.05 0.05 0.05" />
+    <map fogstart="1.6" fogend="4.5" znear="0.01" shadowclip="3" />
+    <rgba haze="0.03 0.18 0.25 1" fog="0.03 0.17 0.24 1" />
+    <quality shadowsize="4096" offsamples="8" />
+    <global offwidth="1280" offheight="960" azimuth="150" elevation="-22" />
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.1 0.35 0.45" rgb2="0 0.03 0.06" width="512" height="3072" />
+    <texture name="sand" type="2d" builtin="flat" rgb1="0.52 0.48 0.38" mark="random" random="0.25" markrgb="0.4 0.37 0.29" width="512" height="512" />
+    <material name="sand" texture="sand" texrepeat="12 12" texuniform="true" reflectance="0.02" />
+    <material name="uuv_paint" rgba="0.95 0.62 0.08 1" specular="0.4" shininess="0.3" />
+  </asset>
+  <worldbody>
+    <geom name="seafloor" type="plane" size="3 3 0.1" material="sand" friction="0.8 0.02 0.0005" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" contype="2" conaffinity="0" />
+    <light name="sun" pos="0.6 0 3.0" dir="0 0 -1" directional="true" diffuse="0.35 0.45 0.5" specular="0.05 0.05 0.05" castshadow="true" />
+    <body name="tray" mocap="true" pos="0.6 -0.13 0.42" quat="1 0 0 0">
+      <geom name="tray_saddle_front" type="box" size="0.0325 0.017 0.026" rgba="0.45 0.5 0.54 1" pos="0.0775 0 -0.034" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.6 0.02 0.0005" />
+      <geom name="tray_guide_front_l" type="box" size="0.0325 0.003 0.006" rgba="0.95 0.8 0.1 1" pos="0.0775 0.014 -0.002" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="tray_guide_front_r" type="box" size="0.0325 0.003 0.006" rgba="0.95 0.8 0.1 1" pos="0.0775 -0.014 -0.002" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="tray_saddle_rear" type="box" size="0.0085 0.017 0.026" rgba="0.45 0.5 0.54 1" pos="-0.0465 0 -0.034" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.6 0.02 0.0005" />
+      <geom name="tray_guide_rear_l" type="box" size="0.0085 0.003 0.006" rgba="0.95 0.8 0.1 1" pos="-0.0465 0.014 -0.002" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="tray_guide_rear_r" type="box" size="0.0085 0.003 0.006" rgba="0.95 0.8 0.1 1" pos="-0.0465 -0.014 -0.002" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="tray_deck" type="box" size="0.105 0.065 0.005" rgba="0.95 0.8 0.1 1" pos="0 0 -0.065" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.8 0.02 0.0005" />
+      <geom name="tray_leg_0" type="box" size="0.012 0.012 0.175" rgba="0.45 0.5 0.54 1" pos="0.09 0.05 -0.245" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="tray_leg_1" type="box" size="0.012 0.012 0.175" rgba="0.45 0.5 0.54 1" pos="0.09 -0.05 -0.245" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="tray_leg_2" type="box" size="0.012 0.012 0.175" rgba="0.45 0.5 0.54 1" pos="-0.09 0.05 -0.245" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="tray_leg_3" type="box" size="0.012 0.012 0.175" rgba="0.45 0.5 0.54 1" pos="-0.09 -0.05 -0.245" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+    </body>
+    <body name="receptacle" mocap="true" pos="0.62 0.13 0.44" quat="1 0 0 0">
+      <geom name="rec_wall_left" type="box" size="0.03 0.003 0.015" rgba="0.7 0.74 0.78 1" pos="0.03 0.012 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="rec_wall_right" type="box" size="0.03 0.003 0.015" rgba="0.7 0.74 0.78 1" pos="0.03 -0.012 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="rec_wall_top" type="box" size="0.03 0.009 0.003" rgba="0.7 0.74 0.78 1" pos="0.03 0 0.012" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="rec_wall_bottom" type="box" size="0.03 0.009 0.003" rgba="0.7 0.74 0.78 1" pos="0.03 0 -0.012" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="rec_backstop" type="box" size="0.003 0.015 0.015" rgba="0.25 0.28 0.3 1" pos="0.063 0 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="rec_funnel_left" type="box" size="0.01 0.003 0.027" rgba="0.7 0.74 0.78 1" pos="-0.0062 0.0174 0" quat="0.948683 0 0 -0.316228" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="rec_funnel_right" type="box" size="0.01 0.003 0.027" rgba="0.7 0.74 0.78 1" pos="-0.0062 -0.0174 0" quat="0.948683 0 0 0.316228" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="rec_funnel_top" type="box" size="0.01 0.027 0.003" rgba="0.7 0.74 0.78 1" pos="-0.0062 0 0.0174" quat="0.948683 0 0.316228 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="rec_funnel_bottom" type="box" size="0.01 0.027 0.003" rgba="0.7 0.74 0.78 1" pos="-0.0062 0 -0.0174" quat="0.948683 0 -0.316228 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.4 0.02 0.0005" />
+      <geom name="rec_face_top" type="box" size="0.003 0.036 0.0045" rgba="0.95 0.45 0.06 1" pos="-0.019 0 0.0315" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="rec_face_bottom" type="box" size="0.003 0.036 0.0045" rgba="0.95 0.45 0.06 1" pos="-0.019 0 -0.0315" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="rec_face_left" type="box" size="0.003 0.0045 0.027" rgba="0.95 0.45 0.06 1" pos="-0.019 0.0315 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="rec_face_right" type="box" size="0.003 0.0045 0.027" rgba="0.95 0.45 0.06 1" pos="-0.019 -0.0315 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="rec_post" type="box" size="0.02 0.02 0.2125" rgba="0.25 0.28 0.3 1" pos="0.03 0 -0.2275" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="rec_foot" type="box" size="0.08 0.08 0.008" rgba="0.25 0.28 0.3 1" pos="0.03 0 -0.432" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+    </body>
+    <body name="junction_box" mocap="true" pos="1.36 0 0.16">
+      <geom name="junction_box_geom" type="box" size="0.1 0.5 0.16" rgba="0.95 0.8 0.1 1" pos="0 0 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <geom name="junction_box_lid" type="box" size="0.11 0.51 0.012" rgba="0.2 0.2 0.22 1" pos="0 0 0.172" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+    </body>
+    <body name="connector_cable_anchor" mocap="true" pos="0.319986 0 0.03" quat="0.99995 0 -0.00998431 0">
+      <geom name="connector_cable_gland" type="box" size="0.0155036 0.012 0.012" rgba="0.15 0.15 0.16 1" pos="0.00950359 0 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <body name="connector_cable_B0" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+        <geom name="connector_cable_G0" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0500144 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00905039" />
+        <plugin instance="connector_cable_elastic" />
+        <body name="connector_cable_B1" pos="0.0500144 0 0" quat="0.990514 0 0.134282 -0.0291666" gravcomp="1">
+          <joint name="connector_cable_J1" type="ball" damping="0.002" armature="2.6499e-06" />
+          <geom name="connector_cable_G1" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0495274 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00896227" />
+          <plugin instance="connector_cable_elastic" />
+          <body name="connector_cable_B2" pos="0.0495274 0 0" quat="0.985567 3.52026e-18 -0.0299318 0.166621" gravcomp="1">
+            <joint name="connector_cable_J2" type="ball" damping="0.002" armature="2.6499e-06" />
+            <geom name="connector_cable_G2" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0490441 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00887482" />
+            <plugin instance="connector_cable_elastic" />
+            <body name="connector_cable_B3" pos="0.0490441 0 0" quat="0.982728 2.64782e-18 -0.0867626 0.163459" gravcomp="1">
+              <joint name="connector_cable_J3" type="ball" damping="0.002" armature="2.6499e-06" />
+              <geom name="connector_cable_G3" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0498523 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00902106" />
+              <plugin instance="connector_cable_elastic" />
+              <body name="connector_cable_B4" pos="0.0498523 0 0" quat="0.943112 2.0233e-17 0.0355177 0.330571" gravcomp="1">
+                <joint name="connector_cable_J4" type="ball" damping="0.002" armature="2.6499e-06" />
+                <geom name="connector_cable_G4" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0471596 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00853381" />
+                <plugin instance="connector_cable_elastic" />
+                <body name="connector_cable_B5" pos="0.0471596 0 0" quat="0.94202 1.84149e-17 0.0399164 0.333174" gravcomp="1">
+                  <joint name="connector_cable_J5" type="ball" damping="0.002" armature="2.6499e-06" />
+                  <geom name="connector_cable_G5" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0497773 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00900748" />
+                  <plugin instance="connector_cable_elastic" />
+                  <body name="connector_cable_B6" pos="0.0497773 0 0" quat="0.927592 1.02857e-17 -0.0241774 0.372811" gravcomp="1">
+                    <joint name="connector_cable_J6" type="ball" damping="0.002" armature="2.6499e-06" />
+                    <geom name="connector_cable_G6" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0446864 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00808626" />
+                    <plugin instance="connector_cable_elastic" />
+                    <body name="connector_cable_B7" pos="0.0446864 0 0" quat="0.881546 1.77104e-17 -0.0310209 0.471077" gravcomp="1">
+                      <joint name="connector_cable_J7" type="ball" damping="0.002" armature="2.6499e-06" />
+                      <geom name="connector_cable_G7" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0497169 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00899656" />
+                      <plugin instance="connector_cable_elastic" />
+                      <body name="connector_cable_B8" pos="0.0497169 0 0" quat="0.973629 5.34513e-18 -0.107735 0.201097" gravcomp="1">
+                        <joint name="connector_cable_J8" type="ball" damping="0.002" armature="2.6499e-06" />
+                        <geom name="connector_cable_G8" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0490832 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00888188" />
+                        <plugin instance="connector_cable_elastic" />
+                        <body name="connector_cable_B9" pos="0.0490832 0 0" quat="0.968796 0 -0.100994 0.226349" gravcomp="1">
+                          <joint name="connector_cable_J9" type="ball" damping="0.002" armature="2.6499e-06" />
+                          <geom name="connector_cable_G9" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0498897 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00902783" />
+                          <plugin instance="connector_cable_elastic" />
+                          <body name="connector_cable_B10" pos="0.0498897 0 0" quat="0.997308 5.21822e-18 -0.0540437 0.049557" gravcomp="1">
+                            <joint name="connector_cable_J10" type="ball" damping="0.002" armature="2.6499e-06" />
+                            <geom name="connector_cable_G10" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0500015 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00904806" />
+                            <plugin instance="connector_cable_elastic" />
+                            <body name="connector_cable_B11" pos="0.0500015 0 0" quat="0.996631 -5.43934e-18 -0.0709906 -0.0410793" gravcomp="1">
+                              <joint name="connector_cable_J11" type="ball" damping="0.002" armature="2.6499e-06" />
+                              <geom name="connector_cable_G11" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0499004 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00902976" />
+                              <plugin instance="connector_cable_elastic" />
+                              <body name="connector_cable_B12" pos="0.0499004 0 0" quat="0.996296 1.58882e-17 -0.0808425 -0.0293174" gravcomp="1">
+                                <joint name="connector_cable_J12" type="ball" damping="0.002" armature="2.6499e-06" />
+                                <geom name="connector_cable_G12" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0499868 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.0090454" />
+                                <plugin instance="connector_cable_elastic" />
+                                <body name="connector_cable_B13" pos="0.0499868 0 0" quat="0.997179 9.78542e-18 -0.0718921 -0.0215652" gravcomp="1">
+                                  <joint name="connector_cable_J13" type="ball" damping="0.002" armature="2.6499e-06" />
+                                  <geom name="connector_cable_G13" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0499655 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00904154" />
+                                  <plugin instance="connector_cable_elastic" />
+                                  <body name="connector_cable_B14" pos="0.0499655 0 0" quat="0.993446 -8.2943e-18 -0.0945607 -0.0642144" gravcomp="1">
+                                    <joint name="connector_cable_J14" type="ball" damping="0.002" armature="2.6499e-06" />
+                                    <geom name="connector_cable_G14" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0498102 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00901344" />
+                                    <plugin instance="connector_cable_elastic" />
+                                    <body name="connector_cable_B15" pos="0.0498102 0 0" quat="0.98217 -1.23635e-17 -0.125811 -0.139689" gravcomp="1">
+                                      <joint name="connector_cable_J15" type="ball" damping="0.002" armature="2.6499e-06" />
+                                      <geom name="connector_cable_G15" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0498593 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00902232" />
+                                      <plugin instance="connector_cable_elastic" />
+                                      <body name="connector_cable_B16" pos="0.0498593 0 0" quat="0.997116 0 -0.0739272 -0.0171674" gravcomp="1">
+                                        <joint name="connector_cable_J16" type="ball" damping="0.002" armature="2.6499e-06" />
+                                        <geom name="connector_cable_G16" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0499645 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00904137" />
+                                        <plugin instance="connector_cable_elastic" />
+                                        <body name="connector_cable_B17" pos="0.0499645 0 0" quat="0.975797 2.66663e-17 -0.0649854 0.208799" gravcomp="1">
+                                          <joint name="connector_cable_J17" type="ball" damping="0.002" armature="2.6499e-06" />
+                                          <geom name="connector_cable_G17" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0486511 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00880369" />
+                                          <plugin instance="connector_cable_elastic" />
+                                          <body name="connector_cable_B18" pos="0.0486511 0 0" quat="0.953004 3.45851e-17 -0.0966679 0.28712" gravcomp="1">
+                                            <joint name="connector_cable_J18" type="ball" damping="0.002" armature="2.6499e-06" />
+                                            <geom name="connector_cable_G18" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0497535 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00900318" />
+                                            <plugin instance="connector_cable_elastic" />
+                                            <body name="connector_cable_B19" pos="0.0497535 0 0" quat="0.989709 9.64018e-18 -0.0562213 0.131585" gravcomp="1">
+                                              <joint name="connector_cable_J19" type="ball" damping="0.002" armature="2.6499e-06" />
+                                              <geom name="connector_cable_G19" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0498118 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00901372" />
+                                              <plugin instance="connector_cable_elastic" />
+                                              <body name="connector_cable_B20" pos="0.0498118 0 0" quat="0.978695 3.6336e-17 -0.0806702 0.188807" gravcomp="1">
+                                                <joint name="connector_cable_J20" type="ball" damping="0.002" armature="2.6499e-06" />
+                                                <geom name="connector_cable_G20" type="capsule" size="0.006" rgba="0.95 0.75 0.1 1" fromto="0 0 0 0.0499215 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00903358" />
+                                                <plugin instance="connector_cable_elastic" />
+                                                <body name="connector" pos="0.104865 -0.00228824 -0.000977681" quat="0.550812 0.834323 -0.0124665 -0.0188832" gravcomp="1">
+                                                  <site name="connector_grasp" pos="0 0 0" size="0.003" rgba="0 1 0 0.5" group="4" />
+                                                  <site name="connector_tip" pos="0.12 0 0" size="0.003" rgba="1 0 0 0.5" group="4" />
+                                                  <geom name="connector_housing" type="box" size="0.025 0.012 0.01" rgba="0.95 0.42 0.05 1" pos="0 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="4" fluidshape="ellipsoid" friction="0.6 0.02 0.0005" mass="0.131176" />
+                                                  <geom name="connector_nose" type="box" size="0.0435 0.008 0.008" rgba="0.78 0.8 0.82 1" pos="0.0685 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="4" fluidshape="ellipsoid" friction="0.4 0.02 0.0005" mass="0.121731" />
+                                                  <geom name="connector_nose_tip" type="box" size="0.004 0.008 0.008" rgba="0.85 0.1 0.08 1" pos="0.116 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="4" fluidshape="ellipsoid" friction="0.4 0.02 0.0005" mass="0.0111937" />
+                                                  <geom name="connector_boot" type="capsule" size="0.008" rgba="0.12 0.12 0.13 1" fromto="-0.025 0 0 -0.047 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="4" fluidshape="ellipsoid" friction="0.6 0.02 0.0005" mass="0.0358987" />
+                                                </body>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="straight_stiff_cable_anchor" mocap="true" pos="1.28667 0.35 0.007" quat="0 8.13152e-18 0 1">
+      <geom name="straight_stiff_cable_gland" type="box" size="0.0163333 0.012 0.012" rgba="0.15 0.15 0.16 1" pos="0.0103333 0 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <body name="straight_stiff_cable_B0" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+        <geom name="straight_stiff_cable_G0" type="capsule" size="0.006" rgba="0.1 0.1 0.12 1" fromto="0 0 0 0.0533333 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00965097" />
+        <plugin instance="straight_stiff_cable_elastic" />
+        <body name="straight_stiff_cable_B1" pos="0.0533333 0 0" quat="1 0 0 0" gravcomp="1">
+          <joint name="straight_stiff_cable_J1" type="ball" damping="0.00916088" armature="5.1922e-05" />
+          <geom name="straight_stiff_cable_G1" type="capsule" size="0.006" rgba="0.1 0.1 0.12 1" fromto="0 0 0 0.0533333 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00965097" />
+          <plugin instance="straight_stiff_cable_elastic" />
+          <body name="straight_stiff_cable_B2" pos="0.0533333 0 0" quat="1 0 0 0" gravcomp="1">
+            <joint name="straight_stiff_cable_J2" type="ball" damping="0.00916088" armature="5.1922e-05" />
+            <geom name="straight_stiff_cable_G2" type="capsule" size="0.006" rgba="0.1 0.1 0.12 1" fromto="0 0 0 0.0533333 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00965097" />
+            <plugin instance="straight_stiff_cable_elastic" />
+            <body name="straight_stiff_cable_B3" pos="0.0533333 0 0" quat="1 0 0 0" gravcomp="1">
+              <joint name="straight_stiff_cable_J3" type="ball" damping="0.00916088" armature="5.1922e-05" />
+              <geom name="straight_stiff_cable_G3" type="capsule" size="0.006" rgba="0.1 0.1 0.12 1" fromto="0 0 0 0.0533333 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00965097" />
+              <plugin instance="straight_stiff_cable_elastic" />
+              <body name="straight_stiff_cable_B4" pos="0.0533333 0 0" quat="1 0 0 0" gravcomp="1">
+                <joint name="straight_stiff_cable_J4" type="ball" damping="0.00916088" armature="5.1922e-05" />
+                <geom name="straight_stiff_cable_G4" type="capsule" size="0.006" rgba="0.1 0.1 0.12 1" fromto="0 0 0 0.0533333 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00965097" />
+                <plugin instance="straight_stiff_cable_elastic" />
+                <body name="straight_stiff_cable_B5" pos="0.0533333 0 0" quat="1 0 0 0" gravcomp="1">
+                  <joint name="straight_stiff_cable_J5" type="ball" damping="0.00916088" armature="5.1922e-05" />
+                  <geom name="straight_stiff_cable_G5" type="capsule" size="0.006" rgba="0.1 0.1 0.12 1" fromto="0 0 0 0.0533333 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00965097" />
+                  <plugin instance="straight_stiff_cable_elastic" />
+                  <body name="straight_stiff_cable_B6" pos="0.0533333 0 0" quat="1 0 0 0" gravcomp="1">
+                    <joint name="straight_stiff_cable_J6" type="ball" damping="0.00916088" armature="5.1922e-05" />
+                    <geom name="straight_stiff_cable_G6" type="capsule" size="0.006" rgba="0.1 0.1 0.12 1" fromto="0 0 0 0.0533333 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00965097" />
+                    <plugin instance="straight_stiff_cable_elastic" />
+                    <body name="straight_stiff_cable_B7" pos="0.0533333 0 0" quat="1 0 0 0" gravcomp="1">
+                      <joint name="straight_stiff_cable_J7" type="ball" damping="0.00916088" armature="5.1922e-05" />
+                      <geom name="straight_stiff_cable_G7" type="capsule" size="0.006" rgba="0.1 0.1 0.12 1" fromto="0 0 0 0.0533333 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00965097" />
+                      <plugin instance="straight_stiff_cable_elastic" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="bendy_soft_cable_anchor" mocap="true" pos="1.2846 0.1 0.007" quat="0.00628245 0 0 0.99998">
+      <geom name="bendy_soft_cable_gland" type="box" size="0.0152995 0.011 0.011" rgba="0.15 0.15 0.16 1" pos="0.00929953 0 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" />
+      <body name="bendy_soft_cable_B0" pos="0 0 0" quat="1 0 0 0" gravcomp="1">
+        <geom name="bendy_soft_cable_G0" type="capsule" size="0.005" rgba="0.85 0.2 0.1 1" fromto="0 0 0 0.0491981 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00579602" />
+        <plugin instance="bendy_soft_cable_elastic" />
+        <body name="bendy_soft_cable_B1" pos="0.0491981 0 0" quat="0.996151 -4.83343e-35 8.88831e-18 0.087649" gravcomp="1">
+          <joint name="bendy_soft_cable_J1" type="ball" damping="0.001" armature="1e-07" />
+          <geom name="bendy_soft_cable_G1" type="capsule" size="0.005" rgba="0.85 0.2 0.1 1" fromto="0 0 0 0.0489808 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00577041" />
+          <plugin instance="bendy_soft_cable_elastic" />
+          <body name="bendy_soft_cable_B2" pos="0.0489808 0 0" quat="0.999087 2.76729e-34 6.34482e-20 0.0427311" gravcomp="1">
+            <joint name="bendy_soft_cable_J2" type="ball" damping="0.001" armature="1e-07" />
+            <geom name="bendy_soft_cable_G2" type="capsule" size="0.005" rgba="0.85 0.2 0.1 1" fromto="0 0 0 0.0491777 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00579361" />
+            <plugin instance="bendy_soft_cable_elastic" />
+            <body name="bendy_soft_cable_B3" pos="0.0491777 0 0" quat="0.989875 -7.78251e-34 -1.79823e-17 -0.141939" gravcomp="1">
+              <joint name="bendy_soft_cable_J3" type="ball" damping="0.001" armature="1e-07" />
+              <geom name="bendy_soft_cable_G3" type="capsule" size="0.005" rgba="0.85 0.2 0.1 1" fromto="0 0 0 0.0486976 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00573705" />
+              <plugin instance="bendy_soft_cable_elastic" />
+              <body name="bendy_soft_cable_B4" pos="0.0486976 0 0" quat="0.984051 -3.91429e-34 -1.00176e-17 -0.177886" gravcomp="1">
+                <joint name="bendy_soft_cable_J4" type="ball" damping="0.001" armature="1e-07" />
+                <geom name="bendy_soft_cable_G4" type="capsule" size="0.005" rgba="0.85 0.2 0.1 1" fromto="0 0 0 0.0491199 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00578681" />
+                <plugin instance="bendy_soft_cable_elastic" />
+                <body name="bendy_soft_cable_B5" pos="0.0491199 0 0" quat="0.995461 -5.80414e-34 1.62086e-17 -0.0951736" gravcomp="1">
+                  <joint name="bendy_soft_cable_J5" type="ball" damping="0.001" armature="1e-07" />
+                  <geom name="bendy_soft_cable_G5" type="capsule" size="0.005" rgba="0.85 0.2 0.1 1" fromto="0 0 0 0.049112 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00578588" />
+                  <plugin instance="bendy_soft_cable_elastic" />
+                  <body name="bendy_soft_cable_B6" pos="0.049112 0 0" quat="0.978456 -2.16517e-33 1.52302e-17 -0.206455" gravcomp="1">
+                    <joint name="bendy_soft_cable_J6" type="ball" damping="0.001" armature="1e-07" />
+                    <geom name="bendy_soft_cable_G6" type="capsule" size="0.005" rgba="0.85 0.2 0.1 1" fromto="0 0 0 0.0477903 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00563017" />
+                    <plugin instance="bendy_soft_cable_elastic" />
+                    <body name="bendy_soft_cable_B7" pos="0.0477903 0 0" quat="0.914622 -3.36914e-33 -3.62369e-17 -0.404311" gravcomp="1">
+                      <joint name="bendy_soft_cable_J7" type="ball" damping="0.001" armature="1e-07" />
+                      <geom name="bendy_soft_cable_G7" type="capsule" size="0.005" rgba="0.85 0.2 0.1 1" fromto="0 0 0 0.0486865 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00573574" />
+                      <plugin instance="bendy_soft_cable_elastic" />
+                      <body name="bendy_soft_cable_B8" pos="0.0486865 0 0" quat="0.973051 3.16683e-33 2.37028e-17 -0.230592" gravcomp="1">
+                        <joint name="bendy_soft_cable_J8" type="ball" damping="0.001" armature="1e-07" />
+                        <geom name="bendy_soft_cable_G8" type="capsule" size="0.005" rgba="0.85 0.2 0.1 1" fromto="0 0 0 0.0483723 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00569873" />
+                        <plugin instance="bendy_soft_cable_elastic" />
+                        <body name="bendy_soft_cable_B9" pos="0.0483723 0 0" quat="0.905591 -2.07354e-33 -1.68223e-18 -0.424151" gravcomp="1">
+                          <joint name="bendy_soft_cable_J9" type="ball" damping="0.001" armature="1e-07" />
+                          <geom name="bendy_soft_cable_G9" type="capsule" size="0.005" rgba="0.85 0.2 0.1 1" fromto="0 0 0 0.0484749 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00571082" />
+                          <plugin instance="bendy_soft_cable_elastic" />
+                          <body name="bendy_soft_cable_B10" pos="0.0484749 0 0" quat="0.996219 -2.31989e-33 -1.73112e-17 -0.0868744" gravcomp="1">
+                            <joint name="bendy_soft_cable_J10" type="ball" damping="0.001" armature="1e-07" />
+                            <geom name="bendy_soft_cable_G10" type="capsule" size="0.005" rgba="0.85 0.2 0.1 1" fromto="0 0 0 0.0491669 0 0" contype="1" conaffinity="3" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" fluidshape="ellipsoid" friction="0.7 0.02 0.0005" mass="0.00579234" />
+                            <plugin instance="bendy_soft_cable_elastic" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="seabed_termination" mocap="true" pos="0.3 0 0.03" quat="1 0 0 0">
+      <geom name="seabed_termination_geom" type="box" size="0.04 0.05 0.03" rgba="0.85 0.65 0.1 1" pos="0 0 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.8 0.02 0.0005" />
+    </body>
+    <body name="rock_1" mocap="true" pos="1 -0.88 0.05" quat="0.976296 0 0 0.21644">
+      <geom name="rock_1_geom" type="ellipsoid" size="0.1 0.07 0.06" rgba="0.3 0.3 0.28 1" pos="0 0 0" contype="2" conaffinity="0" solref="0.004 1" solimp="0.95 0.99 0.001 0.5 2" condim="3" friction="0.8 0.02 0.0005" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="connector_cable_B0" body2="connector_cable_B1" />
+    <exclude body1="connector_cable_B1" body2="connector_cable_B2" />
+    <exclude body1="connector_cable_B2" body2="connector_cable_B3" />
+    <exclude body1="connector_cable_B3" body2="connector_cable_B4" />
+    <exclude body1="connector_cable_B4" body2="connector_cable_B5" />
+    <exclude body1="connector_cable_B5" body2="connector_cable_B6" />
+    <exclude body1="connector_cable_B6" body2="connector_cable_B7" />
+    <exclude body1="connector_cable_B7" body2="connector_cable_B8" />
+    <exclude body1="connector_cable_B8" body2="connector_cable_B9" />
+    <exclude body1="connector_cable_B9" body2="connector_cable_B10" />
+    <exclude body1="connector_cable_B10" body2="connector_cable_B11" />
+    <exclude body1="connector_cable_B11" body2="connector_cable_B12" />
+    <exclude body1="connector_cable_B12" body2="connector_cable_B13" />
+    <exclude body1="connector_cable_B13" body2="connector_cable_B14" />
+    <exclude body1="connector_cable_B14" body2="connector_cable_B15" />
+    <exclude body1="connector_cable_B15" body2="connector_cable_B16" />
+    <exclude body1="connector_cable_B16" body2="connector_cable_B17" />
+    <exclude body1="connector_cable_B17" body2="connector_cable_B18" />
+    <exclude body1="connector_cable_B18" body2="connector_cable_B19" />
+    <exclude body1="connector_cable_B19" body2="connector_cable_B20" />
+    <exclude body1="connector_cable_anchor" body2="connector_cable_B0" />
+    <exclude body1="connector_cable_anchor" body2="connector_cable_B1" />
+    <exclude body1="connector_cable_B19" body2="connector" />
+    <exclude body1="straight_stiff_cable_B0" body2="straight_stiff_cable_B1" />
+    <exclude body1="straight_stiff_cable_B1" body2="straight_stiff_cable_B2" />
+    <exclude body1="straight_stiff_cable_B2" body2="straight_stiff_cable_B3" />
+    <exclude body1="straight_stiff_cable_B3" body2="straight_stiff_cable_B4" />
+    <exclude body1="straight_stiff_cable_B4" body2="straight_stiff_cable_B5" />
+    <exclude body1="straight_stiff_cable_B5" body2="straight_stiff_cable_B6" />
+    <exclude body1="straight_stiff_cable_B6" body2="straight_stiff_cable_B7" />
+    <exclude body1="straight_stiff_cable_anchor" body2="straight_stiff_cable_B0" />
+    <exclude body1="straight_stiff_cable_anchor" body2="straight_stiff_cable_B1" />
+    <exclude body1="bendy_soft_cable_B0" body2="bendy_soft_cable_B1" />
+    <exclude body1="bendy_soft_cable_B1" body2="bendy_soft_cable_B2" />
+    <exclude body1="bendy_soft_cable_B2" body2="bendy_soft_cable_B3" />
+    <exclude body1="bendy_soft_cable_B3" body2="bendy_soft_cable_B4" />
+    <exclude body1="bendy_soft_cable_B4" body2="bendy_soft_cable_B5" />
+    <exclude body1="bendy_soft_cable_B5" body2="bendy_soft_cable_B6" />
+    <exclude body1="bendy_soft_cable_B6" body2="bendy_soft_cable_B7" />
+    <exclude body1="bendy_soft_cable_B7" body2="bendy_soft_cable_B8" />
+    <exclude body1="bendy_soft_cable_B8" body2="bendy_soft_cable_B9" />
+    <exclude body1="bendy_soft_cable_B9" body2="bendy_soft_cable_B10" />
+    <exclude body1="bendy_soft_cable_anchor" body2="bendy_soft_cable_B0" />
+    <exclude body1="bendy_soft_cable_anchor" body2="bendy_soft_cable_B1" />
+  </contact>
+</mujoco>

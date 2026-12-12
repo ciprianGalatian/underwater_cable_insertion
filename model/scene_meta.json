@@ -1,0 +1,1190 @@
+{
+ "config": {
+  "simulation": {
+   "timestep": 0.002,
+   "control_hz": 50,
+   "settle_time": 3.0
+  },
+  "water": {
+   "enabled": true,
+   "density": 1025.0,
+   "viscosity": 0.0011,
+   "current": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "seafloor": {
+   "size": [
+    3.0,
+    3.0
+   ],
+   "friction": 0.8
+  },
+  "robot": {
+   "base_pos": [
+    0.0,
+    0.0,
+    0.45
+   ],
+   "base_rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "uuv_hull": {
+    "size": [
+     0.35,
+     0.3,
+     0.15
+    ],
+    "offset": [
+     -0.1,
+     0.0,
+     -0.152
+    ]
+   },
+   "arm_buoyancy_ratio": 0.9,
+   "gripper": {
+    "max_opening": 0.08,
+    "grip_force": 40.0,
+    "pad_friction": 1.2,
+    "pad_length": 0.044,
+    "mass": 0.85
+   }
+  },
+  "cameras": {
+   "hull_camera": {
+    "pos": [
+     0.27,
+     0.26,
+     0.03
+    ],
+    "look_at": [
+     0.5,
+     0.0,
+     -0.02
+    ],
+    "fovy": 62.0,
+    "resolution": [
+     640,
+     480
+    ]
+   },
+   "wrist_camera": {
+    "pos": [
+     -0.01,
+     0.068,
+     0.04
+    ],
+    "look_at": [
+     -0.2,
+     0.0,
+     0.105
+    ],
+    "fovy": 70.0,
+    "resolution": [
+     640,
+     480
+    ]
+   }
+  },
+  "connector": {
+   "housing_size": [
+    0.05,
+    0.024,
+    0.02
+   ],
+   "nose_size": [
+    0.095,
+    0.016,
+    0.016
+   ],
+   "boot_length": 0.03,
+   "boot_radius": 0.008,
+   "mass": 0.3,
+   "friction": 0.6
+  },
+  "tray": {
+   "pos": [
+    0.6,
+    -0.13,
+    0.42
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "clearance": 0.003
+  },
+  "receptacle": {
+   "pos": [
+    0.62,
+    0.13,
+    0.44
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "clearance": 0.001,
+   "depth": 0.06,
+   "funnel_depth": 0.016,
+   "funnel_extra": 0.012,
+   "face_half": 0.036,
+   "friction": 0.4
+  },
+  "junction_box": {
+   "pos": [
+    1.36,
+    0.0,
+    0.16
+   ],
+   "size": [
+    0.1,
+    0.5,
+    0.16
+   ]
+  },
+  "cables": [
+   {
+    "name": "connector_cable",
+    "anchor": {
+     "type": "fixed",
+     "pos": [
+      0.345,
+      0.0,
+      0.03
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "path": [
+     [
+      0.44,
+      0.0,
+      0.012
+     ],
+     [
+      0.52,
+      0.06,
+      0.012
+     ],
+     [
+      0.48,
+      0.15,
+      0.012
+     ],
+     [
+      0.4,
+      0.1,
+      0.03
+     ],
+     [
+      0.4,
+      -0.04,
+      0.1
+     ],
+     [
+      0.41,
+      -0.13,
+      0.22
+     ],
+     [
+      0.4,
+      -0.13,
+      0.36
+     ]
+    ],
+    "end": "connector",
+    "radius": 0.006,
+    "density": 1600.0,
+    "youngs_modulus": 30000000.0,
+    "shear_modulus": 10000000.0,
+    "damping": 0.002,
+    "segment_length": 0.05,
+    "friction": 0.7,
+    "color": [
+     0.95,
+     0.75,
+     0.1,
+     1.0
+    ]
+   },
+   {
+    "name": "straight_stiff_cable",
+    "anchor": {
+     "type": "fixed",
+     "pos": [
+      1.26,
+      0.35,
+      0.007
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "path": [],
+    "end": [
+     0.86,
+     0.35,
+     0.007
+    ],
+    "radius": 0.006,
+    "density": 1600.0,
+    "youngs_modulus": 200000000.0,
+    "shear_modulus": 70000000.0,
+    "damping": 0.002,
+    "segment_length": 0.05,
+    "friction": 0.7,
+    "color": [
+     0.1,
+     0.1,
+     0.12,
+     1.0
+    ]
+   },
+   {
+    "name": "bendy_soft_cable",
+    "anchor": {
+     "type": "fixed",
+     "pos": [
+      1.26,
+      0.1,
+      0.007
+     ],
+     "direction": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "path": [
+     [
+      1.1,
+      0.08,
+      0.007
+     ],
+     [
+      0.98,
+      0.16,
+      0.007
+     ],
+     [
+      1.02,
+      0.25,
+      0.007
+     ]
+    ],
+    "end": [
+     1.12,
+     0.24,
+     0.007
+    ],
+    "radius": 0.005,
+    "density": 1500.0,
+    "youngs_modulus": 2000000.0,
+    "shear_modulus": 700000.0,
+    "damping": 0.001,
+    "segment_length": 0.05,
+    "friction": 0.7,
+    "color": [
+     0.85,
+     0.2,
+     0.1,
+     1.0
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "seabed_termination",
+    "type": "box",
+    "pos": [
+     0.3,
+     0.0,
+     0.03
+    ],
+    "rpy": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.04,
+     0.05,
+     0.03
+    ],
+    "color": [
+     0.85,
+     0.65,
+     0.1,
+     1.0
+    ],
+    "friction": 0.8
+   },
+   {
+    "name": "rock_1",
+    "type": "ellipsoid",
+    "pos": [
+     1.0,
+     -0.88,
+     0.05
+    ],
+    "rpy": [
+     0.0,
+     0.0,
+     25.0
+    ],
+    "size": [
+     0.1,
+     0.07,
+     0.06
+    ],
+    "color": [
+     0.3,
+     0.3,
+     0.28,
+     1.0
+    ],
+    "friction": 0.8
+   }
+  ],
+  "task": {
+   "target_cable": "connector_cable"
+  }
+ },
+ "robot": {
+  "tcp_z": 0.10200000000000001,
+  "fingertip_z": 0.12,
+  "finger_open_q": 0.038,
+  "pad_gap_at_zero": 0.004,
+  "pad_half": [
+   0.022,
+   0.002,
+   0.016
+  ],
+  "grip_force": 40.0,
+  "palm_bottom_z": 0.052
+ },
+ "connector": {
+  "housing_half": [
+   0.025,
+   0.012,
+   0.01
+  ],
+  "nose_half": [
+   0.0475,
+   0.008,
+   0.008
+  ],
+  "nose_center_x": 0.07250000000000001,
+  "tip_x": 0.12,
+  "boot_end_x": -0.055,
+  "boot_radius": 0.008,
+  "boot_length": 0.03,
+  "width": 0.024,
+  "mass": 0.3,
+  "keypoints_local": [
+   [
+    -0.025,
+    -0.012,
+    -0.01
+   ],
+   [
+    -0.025,
+    -0.012,
+    0.01
+   ],
+   [
+    -0.025,
+    0.012,
+    -0.01
+   ],
+   [
+    -0.025,
+    0.012,
+    0.01
+   ],
+   [
+    0.025,
+    -0.012,
+    -0.01
+   ],
+   [
+    0.025,
+    -0.012,
+    0.01
+   ],
+   [
+    0.025,
+    0.012,
+    -0.01
+   ],
+   [
+    0.025,
+    0.012,
+    0.01
+   ],
+   [
+    0.12,
+    -0.008,
+    -0.008
+   ],
+   [
+    0.12,
+    -0.008,
+    0.008
+   ],
+   [
+    0.12,
+    0.008,
+    -0.008
+   ],
+   [
+    0.12,
+    0.008,
+    0.008
+   ],
+   [
+    0.12,
+    0,
+    0
+   ],
+   [
+    -0.055,
+    0,
+    0
+   ]
+  ]
+ },
+ "tray": {
+  "pos": [
+   0.6,
+   -0.13,
+   0.42
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "support_top": -0.008,
+  "keypoints_local": [
+   [
+    -0.105,
+    -0.065,
+    -0.06
+   ],
+   [
+    -0.105,
+    0.065,
+    -0.06
+   ],
+   [
+    0.105,
+    -0.065,
+    -0.06
+   ],
+   [
+    0.105,
+    0.065,
+    -0.06
+   ]
+  ]
+ },
+ "receptacle": {
+  "pos": [
+   0.62,
+   0.13,
+   0.44
+  ],
+  "rot": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "depth": 0.06,
+  "channel_half": [
+   0.009000000000000001,
+   0.009000000000000001
+  ],
+  "funnel_depth": 0.016,
+  "funnel_extra": 0.012,
+  "face_half": 0.036,
+  "face_x": -0.022,
+  "keypoints_local": [
+   [
+    -0.022,
+    -0.036,
+    -0.036
+   ],
+   [
+    -0.022,
+    -0.036,
+    0.036
+   ],
+   [
+    -0.022,
+    0.036,
+    -0.036
+   ],
+   [
+    -0.022,
+    0.036,
+    0.036
+   ],
+   [
+    0.0,
+    -0.009000000000000001,
+    -0.009000000000000001
+   ],
+   [
+    0.0,
+    -0.009000000000000001,
+    0.009000000000000001
+   ],
+   [
+    0.0,
+    0.009000000000000001,
+    -0.009000000000000001
+   ],
+   [
+    0.0,
+    0.009000000000000001,
+    0.009000000000000001
+   ],
+   [
+    0.066,
+    -0.015000000000000001,
+    -0.015000000000000001
+   ],
+   [
+    0.066,
+    -0.015000000000000001,
+    0.015000000000000001
+   ],
+   [
+    0.066,
+    0.015000000000000001,
+    -0.015000000000000001
+   ],
+   [
+    0.066,
+    0.015000000000000001,
+    0.015000000000000001
+   ]
+  ]
+ },
+ "cables": [
+  {
+   "name": "connector_cable",
+   "n_segments": 21,
+   "bodies": [
+    "connector_cable_B0",
+    "connector_cable_B1",
+    "connector_cable_B2",
+    "connector_cable_B3",
+    "connector_cable_B4",
+    "connector_cable_B5",
+    "connector_cable_B6",
+    "connector_cable_B7",
+    "connector_cable_B8",
+    "connector_cable_B9",
+    "connector_cable_B10",
+    "connector_cable_B11",
+    "connector_cable_B12",
+    "connector_cable_B13",
+    "connector_cable_B14",
+    "connector_cable_B15",
+    "connector_cable_B16",
+    "connector_cable_B17",
+    "connector_cable_B18",
+    "connector_cable_B19",
+    "connector_cable_B20"
+   ],
+   "length": 1.025564721739763,
+   "excludes": [
+    [
+     "connector_cable_B0",
+     "connector_cable_B1"
+    ],
+    [
+     "connector_cable_B1",
+     "connector_cable_B2"
+    ],
+    [
+     "connector_cable_B2",
+     "connector_cable_B3"
+    ],
+    [
+     "connector_cable_B3",
+     "connector_cable_B4"
+    ],
+    [
+     "connector_cable_B4",
+     "connector_cable_B5"
+    ],
+    [
+     "connector_cable_B5",
+     "connector_cable_B6"
+    ],
+    [
+     "connector_cable_B6",
+     "connector_cable_B7"
+    ],
+    [
+     "connector_cable_B7",
+     "connector_cable_B8"
+    ],
+    [
+     "connector_cable_B8",
+     "connector_cable_B9"
+    ],
+    [
+     "connector_cable_B9",
+     "connector_cable_B10"
+    ],
+    [
+     "connector_cable_B10",
+     "connector_cable_B11"
+    ],
+    [
+     "connector_cable_B11",
+     "connector_cable_B12"
+    ],
+    [
+     "connector_cable_B12",
+     "connector_cable_B13"
+    ],
+    [
+     "connector_cable_B13",
+     "connector_cable_B14"
+    ],
+    [
+     "connector_cable_B14",
+     "connector_cable_B15"
+    ],
+    [
+     "connector_cable_B15",
+     "connector_cable_B16"
+    ],
+    [
+     "connector_cable_B16",
+     "connector_cable_B17"
+    ],
+    [
+     "connector_cable_B17",
+     "connector_cable_B18"
+    ],
+    [
+     "connector_cable_B18",
+     "connector_cable_B19"
+    ],
+    [
+     "connector_cable_B19",
+     "connector_cable_B20"
+    ],
+    [
+     "connector_cable_anchor",
+     "connector_cable_B0"
+    ],
+    [
+     "connector_cable_anchor",
+     "connector_cable_B1"
+    ]
+   ],
+   "radius": 0.006,
+   "anchor_fixed": true,
+   "nodes": [
+    [
+     0.3199862262990301,
+     0.0,
+     0.03
+    ],
+    [
+     0.3699906227838703,
+     0.0,
+     0.030998667923402164
+    ],
+    [
+     0.417901224192492,
+     -0.002861689465410418,
+     0.018777752101553483
+    ],
+    [
+     0.4642719510557637,
+     0.010524540243626495,
+     0.010066200561766419
+    ],
+    [
+     0.505530256988488,
+     0.03848351692677659,
+     0.011207458280613335
+    ],
+    [
+     0.5193516443059151,
+     0.08357083893465224,
+     0.011573015839220631
+    ],
+    [
+     0.500593320734702,
+     0.129668948214298,
+     0.010642310280004763
+    ],
+    [
+     0.4600515713911047,
+     0.14803546670064036,
+     0.01463109235974586
+    ],
+    [
+     0.4185094198091197,
+     0.12176013970472616,
+     0.022089634484787887
+    ],
+    [
+     0.3935389777291165,
+     0.08239414141575817,
+     0.037450451310938056
+    ],
+    [
+     0.39188205820085714,
+     0.0363547034241794,
+     0.0565974753126488
+    ],
+    [
+     0.3968250659404364,
+     -0.008275834842058688,
+     0.07859364437831741
+    ],
+    [
+     0.4005057775953153,
+     -0.04875477450707585,
+     0.10754113188720699
+    ],
+    [
+     0.4042748093415327,
+     -0.08371415056989026,
+     0.1430702208359054
+    ],
+    [
+     0.4084435813737194,
+     -0.1129195294357523,
+     0.18339657727640654
+    ],
+    [
+     0.4096193895522813,
+     -0.1325546668629808,
+     0.22915828622446846
+    ],
+    [
+     0.4017185362852054,
+     -0.13614096186570673,
+     0.2782567777505777
+    ],
+    [
+     0.39479875606221976,
+     -0.13221773505735046,
+     0.32758404172521205
+    ],
+    [
+     0.40921652264469843,
+     -0.13,
+     0.37399673777982734
+    ],
+    [
+     0.4486585544655566,
+     -0.13,
+     0.40432391247994615
+    ],
+    [
+     0.49512960513101434,
+     -0.13,
+     0.42225859036610663
+    ],
+    [
+     0.5449999999999999,
+     -0.13,
+     0.42
+    ]
+   ],
+   "EI": 0.030536280592892793,
+   "GJ": 0.020357520395261862,
+   "k_bend": 0.6187532687902859,
+   "k_twist": 0.41250217919352394,
+   "segment_mass": 0.008930401557392876,
+   "armature": 2.649902240933949e-06,
+   "damping": 0.002,
+   "youngs_modulus": 30000000.0,
+   "shear_modulus": 10000000.0,
+   "connector": {
+    "keypoints_local": [
+     [
+      -0.025,
+      -0.012,
+      -0.01
+     ],
+     [
+      -0.025,
+      -0.012,
+      0.01
+     ],
+     [
+      -0.025,
+      0.012,
+      -0.01
+     ],
+     [
+      -0.025,
+      0.012,
+      0.01
+     ],
+     [
+      0.025,
+      -0.012,
+      -0.01
+     ],
+     [
+      0.025,
+      -0.012,
+      0.01
+     ],
+     [
+      0.025,
+      0.012,
+      -0.01
+     ],
+     [
+      0.025,
+      0.012,
+      0.01
+     ],
+     [
+      0.12,
+      -0.008,
+      -0.008
+     ],
+     [
+      0.12,
+      -0.008,
+      0.008
+     ],
+     [
+      0.12,
+      0.008,
+      -0.008
+     ],
+     [
+      0.12,
+      0.008,
+      0.008
+     ],
+     [
+      0.12,
+      0,
+      0
+     ],
+     [
+      -0.055,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "straight_stiff_cable",
+   "n_segments": 8,
+   "bodies": [
+    "straight_stiff_cable_B0",
+    "straight_stiff_cable_B1",
+    "straight_stiff_cable_B2",
+    "straight_stiff_cable_B3",
+    "straight_stiff_cable_B4",
+    "straight_stiff_cable_B5",
+    "straight_stiff_cable_B6",
+    "straight_stiff_cable_B7"
+   ],
+   "length": 0.4,
+   "excludes": [
+    [
+     "straight_stiff_cable_B0",
+     "straight_stiff_cable_B1"
+    ],
+    [
+     "straight_stiff_cable_B1",
+     "straight_stiff_cable_B2"
+    ],
+    [
+     "straight_stiff_cable_B2",
+     "straight_stiff_cable_B3"
+    ],
+    [
+     "straight_stiff_cable_B3",
+     "straight_stiff_cable_B4"
+    ],
+    [
+     "straight_stiff_cable_B4",
+     "straight_stiff_cable_B5"
+    ],
+    [
+     "straight_stiff_cable_B5",
+     "straight_stiff_cable_B6"
+    ],
+    [
+     "straight_stiff_cable_B6",
+     "straight_stiff_cable_B7"
+    ],
+    [
+     "straight_stiff_cable_anchor",
+     "straight_stiff_cable_B0"
+    ],
+    [
+     "straight_stiff_cable_anchor",
+     "straight_stiff_cable_B1"
+    ]
+   ],
+   "radius": 0.006,
+   "anchor_fixed": true,
+   "nodes": [
+    [
+     1.2866666666666666,
+     0.35,
+     0.007
+    ],
+    [
+     1.2333333333333334,
+     0.35,
+     0.007000000000000001
+    ],
+    [
+     1.18,
+     0.35,
+     0.007000000000000001
+    ],
+    [
+     1.1266666666666667,
+     0.3499999999999999,
+     0.007
+    ],
+    [
+     1.0733333333333333,
+     0.35000000000000003,
+     0.007000000000000001
+    ],
+    [
+     1.02,
+     0.35,
+     0.007000000000000001
+    ],
+    [
+     0.9666666666666667,
+     0.35,
+     0.007
+    ],
+    [
+     0.9133333333333333,
+     0.35,
+     0.007000000000000002
+    ],
+    [
+     0.86,
+     0.35,
+     0.007
+    ]
+   ],
+   "EI": 0.2035752039526186,
+   "GJ": 0.14250264276683303,
+   "k_bend": 3.8170350741115993,
+   "k_twist": 2.6719245518781194,
+   "segment_mass": 0.009650972631827844,
+   "armature": 5.192200935708957e-05,
+   "damping": 0.009160884177867838,
+   "youngs_modulus": 200000000.0,
+   "shear_modulus": 70000000.0
+  },
+  {
+   "name": "bendy_soft_cable",
+   "n_segments": 11,
+   "bodies": [
+    "bendy_soft_cable_B0",
+    "bendy_soft_cable_B1",
+    "bendy_soft_cable_B2",
+    "bendy_soft_cable_B3",
+    "bendy_soft_cable_B4",
+    "bendy_soft_cable_B5",
+    "bendy_soft_cable_B6",
+    "bendy_soft_cable_B7",
+    "bendy_soft_cable_B8",
+    "bendy_soft_cable_B9",
+    "bendy_soft_cable_B10"
+   ],
+   "length": 0.5166374533934537,
+   "excludes": [
+    [
+     "bendy_soft_cable_B0",
+     "bendy_soft_cable_B1"
+    ],
+    [
+     "bendy_soft_cable_B1",
+     "bendy_soft_cable_B2"
+    ],
+    [
+     "bendy_soft_cable_B2",
+     "bendy_soft_cable_B3"
+    ],
+    [
+     "bendy_soft_cable_B3",
+     "bendy_soft_cable_B4"
+    ],
+    [
+     "bendy_soft_cable_B4",
+     "bendy_soft_cable_B5"
+    ],
+    [
+     "bendy_soft_cable_B5",
+     "bendy_soft_cable_B6"
+    ],
+    [
+     "bendy_soft_cable_B6",
+     "bendy_soft_cable_B7"
+    ],
+    [
+     "bendy_soft_cable_B7",
+     "bendy_soft_cable_B8"
+    ],
+    [
+     "bendy_soft_cable_B8",
+     "bendy_soft_cable_B9"
+    ],
+    [
+     "bendy_soft_cable_B9",
+     "bendy_soft_cable_B10"
+    ],
+    [
+     "bendy_soft_cable_anchor",
+     "bendy_soft_cable_B0"
+    ],
+    [
+     "bendy_soft_cable_anchor",
+     "bendy_soft_cable_B1"
+    ]
+   ],
+   "radius": 0.005,
+   "anchor_fixed": true,
+   "nodes": [
+    [
+     1.2846017834949264,
+     0.1,
+     0.007
+    ],
+    [
+     1.235407529721946,
+     0.10061815719305131,
+     0.007
+    ],
+    [
+     1.187075682901825,
+     0.09267161482090924,
+     0.006999999999999999
+    ],
+    [
+     1.1394079273490907,
+     0.08057888884534413,
+     0.006999999999999998
+    ],
+    [
+     1.0907425920751903,
+     0.08235078604420959,
+     0.006999999999999999
+    ],
+    [
+     1.0453874814292528,
+     0.10121030802806902,
+     0.007000000000000001
+    ],
+    [
+     1.0044341700969222,
+     0.12831784660020545,
+     0.007000000000000001
+    ],
+    [
+     0.9786373107373365,
+     0.16854766968800972,
+     0.006999999999999999
+    ],
+    [
+     0.9912599405831535,
+     0.21556941039457994,
+     0.007000000000000001
+    ],
+    [
+     1.0234324910506738,
+     0.2516915726400118,
+     0.007
+    ],
+    [
+     1.071881223445816,
+     0.25009785483175967,
+     0.006999999999999999
+    ],
+    [
+     1.12,
+     0.24,
+     0.007
+    ]
+   ],
+   "EI": 0.0009817477042468104,
+   "GJ": 0.0006872233929727672,
+   "k_bend": 0.02011863577741027,
+   "k_twist": 0.01408304504418719,
+   "segment_mass": 0.0057488702442305434,
+   "armature": 1e-07,
+   "damping": 0.001,
+   "youngs_modulus": 2000000.0,
+   "shear_modulus": 700000.0
+  }
+ ],
+ "props": [
+  {
+   "name": "seabed_termination"
+  },
+  {
+   "name": "rock_1"
+  }
+ ],
+ "editor_markers": [],
+ "target_cable": "connector_cable"
+}
